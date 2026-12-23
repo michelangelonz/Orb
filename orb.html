@@ -731,7 +731,7 @@
   </fieldset>
   </div>
   <div class="sbar"><button id="s_save">Save</button><button id="s_close">Close</button><span class="sp"></span>
-  <small class="ver">Orb version 1.87</small></div>
+  <small class="ver">Orb version 1.88</small></div>
 </div></div>
 <div id="toast"></div>
 <div id="hint">TAP THE ORB TO TALK</div>
@@ -2398,7 +2398,7 @@ function cardVisual(q, resp, ans) {    // picks a picture from what the assistan
   }
   const T = ((q || "") + " " + (ans || "")).toLowerCase(), PURPLE = { border: "#b48cff", glow: "#9a6cff55" }, GOLD = { border: "#e8c46a", glow: "#e8c46a44" };
   const pic = [                         // a picture for the topic, even when nothing was switched
-    [/\b(trains?|rail(way)?|metro|tram|station|platform|commuter|metlink)\b/, () => ICONS.train(), TEAL],
+    [/\b(trains?|rail(way)?|metro|tram|station|platform|commuter)\b/, () => ICONS.train(), TEAL],
     [/\b(music|songs?|playlist|album|artist|radio|track|spotify|tunes?)\b/, () => ICONS.music(), PURPLE],
     [/\b(air ?con(ditioner|ditioning)?|aircon|heat ?pump|heating|cooling|thermostat)\b/, () => ICONS.aircon(), TEAL],
     [/\b(lights?|lamps?)\b/, () => ICONS.bulb(/\b(on|bright)\b/.test(ans || "")), TEAL],
@@ -2892,7 +2892,7 @@ function hideSettings(now) {         // the drawing withdraws into the orb as se
 $("s_reset").onclick = () => { try { localStorage.removeItem("orb_cfg"); } catch (e) {} location.reload(); };
 $("s_export").onclick = () => {          // download this device's saved settings as a file (the token is not included)
   let saved = {}; try { saved = JSON.parse(localStorage.getItem("orb_cfg") || "{}"); } catch (e) {}
-  const blob = new Blob([JSON.stringify({ app: "orb", version: "1.87", exported: new Date().toISOString(), settings: saved }, null, 2)], { type: "application/json" });
+  const blob = new Blob([JSON.stringify({ app: "orb", version: "1.88", exported: new Date().toISOString(), settings: saved }, null, 2)], { type: "application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "orb-settings-" + new Date().toISOString().slice(0, 10) + ".json";
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   toast(Object.keys(saved).length ? "Settings exported" : "Nothing saved yet: tap Save first, then export");
