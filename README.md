@@ -130,4 +130,4 @@ The [user guide](orb_guide.pdf) covers more.
 
 ## Licence
 
-[Apache License 2.0](LICENSE)
+[MIT License](LICENSE)
