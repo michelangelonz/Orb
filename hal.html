@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en" style="background:#020102">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="manifest" href="hal-manifest.json?v=3">
+<meta name="theme-color" content="#020102">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="hal-192.png">
+<link rel="apple-touch-icon" href="hal-192.png">
+<title>HAL</title>
+<style>
+  html,body{margin:0;height:100%;background:#020102;overflow:hidden;color:#f0dcd6;
+    font-family:"Roboto","Segoe UI",system-ui,sans-serif}
+  html,body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+  canvas{position:fixed;inset:0;width:100%;height:100%}
+  #hint{position:fixed;bottom:calc(2% + env(safe-area-inset-bottom,0px));width:100%;text-align:center;font-size:12px;letter-spacing:.14em;opacity:.45;transition:opacity .4s}
+  #clock{position:fixed;top:calc(5% + env(safe-area-inset-top,0px));width:100%;text-align:center;font-size:calc(clamp(38px,11vw,88px) * var(--cs,1));font-weight:300;line-height:1}
+  #date{position:fixed;top:calc(5% + env(safe-area-inset-top,0px) + clamp(44px,12.5vw,100px) * var(--cs,1));width:100%;text-align:center;font-size:clamp(14px,3.6vw,26px);opacity:.75}
+  #card{position:fixed;left:50%;bottom:calc(6% + env(safe-area-inset-bottom,0px));width:min(92%,640px);transform:translateX(-50%);box-sizing:border-box;
+    padding:16px 20px;border:1px solid #b32a1c;border-radius:18px;background:#140404b8;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    box-shadow:0 0 24px #ff301c33;opacity:0;transition:opacity .5s;pointer-events:none}
+  #card.on{opacity:1}
+  #room{font-size:12px;font-weight:700;letter-spacing:.08em;color:#ff6a4d}
+  #q{font-style:italic;opacity:.8;margin:6px 0;font-size:15px}
+  #a{font-size:clamp(18px,4.4vw,26px);line-height:1.3}
+  #dbg{position:fixed;left:10px;bottom:6px;font-size:11px;opacity:.35}
+  #settings{position:fixed;inset:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));z-index:20;border:1px solid #b32a1c;border-radius:18px;box-shadow:0 0 24px #ff301c33;background:#140404b8;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow:auto;display:flex;justify-content:center;padding:8px 18px 18px;touch-action:pan-y;user-select:text;-webkit-user-select:text}
+  #settings[hidden]{display:none}
+  #settings .panel{width:100%;display:flex;flex-direction:column;gap:14px;font-size:15px;height:max-content}
+  #settings h2{margin:0;font-weight:400}
+  #settings label{display:flex;flex-direction:column;gap:6px;opacity:.9}
+  #settings label.chk{flex-direction:row;align-items:center;gap:10px}
+  #settings input:not([type=checkbox]):not([type=range]){width:100%;box-sizing:border-box;padding:9px;font-size:15px;background:#12080a;color:#f0dcd6;border:1px solid #6a2a24;border-radius:8px}
+  #settings select{padding:9px;font-size:15px;background:#12080a;color:#f0dcd6;border:1px solid #6a2a24;border-radius:8px}
+  #settings .row{display:flex;gap:10px}
+  #settings button{flex:1;padding:11px;font-size:15px;color:#f0dcd6;background:#2a0d0b;border:1px solid #b32a1c;border-radius:10px}
+  #settings small{opacity:.55}
+  #settings small.ver{display:block;text-align:right;font-size:11px;opacity:.4;letter-spacing:.06em}
+  #settings .shead{display:flex;align-items:center;gap:12px}
+  #settings .shead h2{flex:1;font-size:24px;font-weight:300}
+  #settings .shead .hbtn{flex:none;width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:50%}
+  #settings .sgrp{margin:0;min-width:0;display:flex;flex-direction:column;gap:14px;padding:14px 16px 16px;border-radius:14px}
+  #settings .sgrp legend{padding:0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  #settings .scols,#settings .scol{display:contents}
+  @media (min-aspect-ratio:11/10){                                       /* tablet landscape: columns across the screen, like the pages */
+    #settings .scols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+    #settings .scol{display:flex;flex-direction:column;gap:14px;min-width:0}
+  }
+  #settings .sgrp{border:1px solid #6a2a2499;background:#ff3b2a08}
+  #settings .sgrp legend{color:#ff6a4a}
+  #settings input{accent-color:#d23a26}
+
+  /* Landscape tablet: clock and date on the left, orb on the right */
+  @media (min-aspect-ratio:11/10){
+    #clock{left:6%;top:5%;width:auto;text-align:left;transform:none;font-size:calc(clamp(48px,7vw,104px) * var(--cs,1))}
+    #date{left:6%;top:calc(5% + clamp(48px,7vw,104px) * var(--cs,1));width:auto;margin-top:10px;text-align:left;font-size:clamp(16px,2.2vw,28px)}
+    #card{left:6%;bottom:8%;transform:none;width:min(36%,460px)}
+    #hint{left:6%;width:auto;text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){#card{transition:none}}
+  #menubtn{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:12;display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;opacity:.6;color:#f0dcd6;background:#12080a;border:1px solid #6a2a24;border-radius:50%}
+  #menu{position:fixed;inset:0;z-index:22}
+  #menu[hidden]{display:none}
+  #menulist{position:absolute;top:calc(64px + env(safe-area-inset-top,0px));right:32px;min-width:180px;display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid #b32a1c;border-radius:18px;background:#140404b8;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 24px #ff301c33}
+  #menulist button{padding:12px 16px;font-size:17px;text-align:left;color:#f0dcd6;background:transparent;border:0;border-radius:10px}
+  #menulist button:active{background:#12080a}
+  /* one menu button for every screen: same place, colour and shape; it floats above the pages and settings */
+  /* the menu button sits the same distance in from the top and the right of the page and settings boxes, solid so the colour never changes over them */
+  #menubtn{z-index:21 !important;opacity:1 !important;top:calc(28px + env(safe-area-inset-top,0px)) !important;right:28px !important}
+  #menulist{top:calc(78px + env(safe-area-inset-top,0px)) !important;right:28px !important}
+  #page,#settings{padding-top:22px !important}
+  .phead,#settings .shead{padding-right:74px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="clock"></div><div id="date"></div>
+<div id="card"><div id="room"></div><div id="q"></div><div id="a"></div></div>
+<button id="menubtn" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<div id="menu" hidden><div id="menulist"><button id="m_set">Settings</button><button id="m_close">Close</button></div></div>
+<div id="dbg">connecting</div>
+<div id="settings" hidden><div class="panel">
+  <div class="shead"><h2>HAL settings</h2></div>
+  <div class="scols"><div class="scol">
+  <fieldset class="sgrp"><legend>Appearance</legend>
+    <label class="chk"><input type="checkbox" id="s_card"> Show the answer card</label>
+    <label>Eye size <input type="range" id="s_eye" min="60" max="130" step="5"></label>
+    <label>Centre movement <small>0 = still</small><input type="range" id="s_motion" min="0" max="150" step="10"></label>
+    <label>Clock size <input type="range" id="s_clock" min="60" max="140" step="5"></label>
+  </fieldset>
+  </div><div class="scol">
+  <fieldset class="sgrp"><legend>Voice</legend>
+    <label>Assistant <small>which Home Assistant assistant answers you</small><select id="s_pipe"></select></label>
+    <label>Satellite <small>the voice satellite whose state drives the animation</small><select id="s_sat"></select></label>
+  </fieldset>
+  </div></div>
+  <div class="row"><button id="s_save">Save</button><button id="s_close">Close</button></div>
+  <div class="row"><button id="s_reset">Reset to defaults</button><button id="s_forget">Forget token</button></div>
+  <small>Saved on this device only. Open it from the menu button (top right).</small>
+  <small class="ver">HAL version 1.5</small>
+</div></div>
+<div id="hint">TAP THE EYE TO TALK</div>
+
+<script>
+/* ---------- Settings ---------- */
+const CFG = {
+  satellite: null,   // your voice satellite entity
+  room: "HAL",                                 // card heading
+  pipelineId: null,                             // a chosen assistant (set in the settings); null = use the default below
+  pipelineName: "HAL",                         // default: the Home Assistant assistant with this name (blank = your preferred assistant)
+  url: null,                                    // null when served from HA's /config/www
+  cardSeconds: 20,
+  showCard: true,
+  eye: 1, motion: 1, clock: 1,                  // size and movement multipliers                                 // false hides the answer card
+  labels: []                                      // labels removed
+};
+/* First run: open  /local/hal.html#token=YOUR_LONG_LIVED_TOKEN  (saved in this browser).
+   Add  #demo  to preview by tapping. */
+
+try { Object.assign(CFG, JSON.parse(localStorage.getItem("hal_cfg") || "{}")); } catch (e) {}   // saved settings win
+const WS_URL = CFG.url || ((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/api/websocket");
+const hash = new URLSearchParams(location.hash.slice(1)), query = new URLSearchParams(location.search);
+const urlTok = hash.get("token") || query.get("token");      // accepts #token=… or ?token=…
+let TOKEN = urlTok || null;
+if (urlTok) { try { localStorage.setItem("hal_tok", urlTok); } catch (e) {} history.replaceState(null, "", location.pathname); }
+else { try { TOKEN = localStorage.getItem("hal_tok"); } catch (e) {} }
+const DEMO = hash.has("demo");
+const $ = id => document.getElementById(id);
+
+/* ---------- Constellation ---------- */
+const cv = $("c"), g = cv.getContext("2d");
+let W, H, D = Math.min(devicePixelRatio || 1, 2);
+function resize() { W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; g.setTransform(D, 0, 0, D, 0, 0); }
+addEventListener("resize", resize); resize();
+
+const MODES = {
+  idle:       { core: .16, glow: .55, pulse: .35, flick: 0, wave: 0 },
+  listening:  { core: .20, glow: .9,  pulse: 1,   flick: 0, wave: 0 },
+  processing: { core: .18, glow: .8,  pulse: 2.5, flick: 1, wave: 0 },
+  responding: { core: .22, glow: 1,   pulse: 1.5, flick: 0, wave: 1 }
+};
+let mode = "idle", cur = { ...MODES.idle }, t = 0, last = 0, flickV = 0;
+const labelText = [];                              // labels removed
+
+function frame(now) {
+  const dt = Math.min((now - (last || now)) / 1000, .05); last = now; t += dt;
+  const m = MODES[mode];
+  for (const k in m) cur[k] += (m[k] - cur[k]) * Math.min(dt * 3, 1);
+  flickV += ((Math.random() < .12 ? Math.random() : flickV) - flickV) * .35;
+  const breathe = 1 + (CFG.motion ?? 1) * (.08 * Math.sin(t * cur.pulse * 2.2) + cur.wave * (.08 * Math.sin(t * 9) + .05 * Math.sin(t * 15.3 + 1)));
+  const lum = Math.max(.15, Math.min(1.15, cur.glow * breathe - cur.flick * .25 * flickV));
+  g.globalCompositeOperation = "source-over"; g.fillStyle = "#020102"; g.fillRect(0, 0, W, H);
+  const land = W / H >= 1.1, R = (land ? Math.min(W * .15, H * .19) : Math.min(W * .22, H * .125)) * (CFG.eye || 1), cx = land ? W * .66 : W / 2, cy = H * .47;      // fixed size: only the centre moves
+  // bezel
+  let gr = g.createRadialGradient(cx - R * .3, cy - R * .35, R * .2, cx, cy, R * 1.6);
+  gr.addColorStop(0, "#2b2b30"); gr.addColorStop(.6, "#101013"); gr.addColorStop(1, "#050506");
+  g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R * 1.55, 0, 6.3); g.fill();
+  g.lineWidth = 2; g.strokeStyle = "#3a3a40"; g.beginPath(); g.arc(cx, cy, R * 1.55, 0, 6.3); g.stroke();
+  g.lineWidth = 6; g.strokeStyle = "#08080a"; g.beginPath(); g.arc(cx, cy, R * 1.32, 0, 6.3); g.stroke();
+  // steady red glow around the bezel
+  g.globalCompositeOperation = "lighter";
+  gr = g.createRadialGradient(cx, cy, R * .8, cx, cy, R * 1.9);
+  gr.addColorStop(0, "rgba(255,40,10,.22)"); gr.addColorStop(1, "rgba(255,40,10,0)");
+  g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R * 1.9, 0, 6.3); g.fill();
+  // the lens: static dark red
+  g.globalCompositeOperation = "source-over";
+  gr = g.createRadialGradient(cx, cy, 0, cx, cy, R);
+  gr.addColorStop(0, "rgb(150,18,10)"); gr.addColorStop(.6, "rgb(95,8,8)"); gr.addColorStop(1, "rgb(18,0,2)");
+  g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R, 0, 6.3); g.fill();
+  // the moving centre: size and brightness follow the state
+  g.globalCompositeOperation = "lighter";
+  const rc = R * cur.core * (1 + 1.5 * (breathe - 1)), a = Math.min(1, lum);
+  gr = g.createRadialGradient(cx, cy, 0, cx, cy, rc * 2.6);
+  gr.addColorStop(0, `rgba(255,225,120,${a})`); gr.addColorStop(.25, `rgba(255,150,30,${a * .95})`);
+  gr.addColorStop(.6, `rgba(255,60,15,${a * .5})`); gr.addColorStop(1, "rgba(255,40,10,0)");
+  g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, rc * 2.6, 0, 6.3); g.fill();
+  // glass reflection and rim
+  gr = g.createRadialGradient(cx - R * .38, cy - R * .42, 0, cx - R * .38, cy - R * .42, R * .45);
+  gr.addColorStop(0, "rgba(255,255,255,.2)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R, 0, 6.3); g.fill();
+  g.globalCompositeOperation = "source-over"; g.lineWidth = 3; g.strokeStyle = "rgba(0,0,0,.8)"; g.beginPath(); g.arc(cx, cy, R, 0, 6.3); g.stroke();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- Clock + card ---------- */
+function tick() {
+  const d = new Date();
+  $("clock").textContent = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  $("date").textContent = d.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" });
+}
+tick(); setInterval(tick, 10000);
+let cardTimer;
+function showCard(q, a) {
+  if (!CFG.showCard || (!q && !a)) return;
+  $("room").textContent = "AI / " + (CFG.room || friendly || "ASSISTANT").toUpperCase();
+  $("q").textContent = q ? "“" + q + "”" : ""; $("a").textContent = a || "";
+  $("card").classList.add("on"); clearTimeout(cardTimer);
+  cardTimer = setTimeout(() => $("card").classList.remove("on"), CFG.cardSeconds * 1000);
+}
+
+/* ---------- Home Assistant ---------- */
+const states = {}; let friendly = "";
+function setMode(m) { mode = MODES[m] ? m : "idle"; $("hint").style.opacity = mode === "idle" ? .45 : 0; }
+function refreshLabels() {
+  CFG.labels.forEach((L, i) => {
+    if (L.count) {
+      const doms = [].concat(L.count), re = L.match ? new RegExp(L.match, "i") : null;
+      const n = Object.values(states).filter(s => doms.some(d => s.entity_id.startsWith(d)) && s.state === L.is && (!re || re.test(s.attributes.friendly_name || ""))).length;
+      labelText[i] = L.text.replace("{n}", n); return;
+    }
+    const s = L.id ? states[L.id] : Object.values(states).find(x => (x.attributes.friendly_name || "").toLowerCase() === L.name.toLowerCase());
+    if (!s) { labelText[i] = ""; return; }
+    labelText[i] = L.text.replace(/\{(state|unit|attr\.\w+)\}/g, (_, k) =>
+      k === "state" ? s.state : k === "unit" ? (s.attributes.unit_of_measurement || "") : (s.attributes[k.slice(5)] ?? ""));
+  });
+}
+function update(s) {
+  if (!s) return;
+  states[s.entity_id] = s;
+  if (s.entity_id === CFG.satellite) { friendly = s.attributes.friendly_name || ""; setMode(s.state); }
+  refreshLabels();
+}
+
+let ws, mid = 1; const cbs = {};
+const call = msg => new Promise(res => { msg.id = mid++; cbs[msg.id] = res; ws.send(JSON.stringify(msg)); });
+async function fetchTurn() {                      // best effort: read the latest Assist run from the pipeline debug log
+  try {
+    const pid = CFG.pipelineId || (await call({ type: "assist_pipeline/pipeline/list" })).result.preferred_pipeline;
+    const runs = (await call({ type: "assist_pipeline/pipeline_debug/list", pipeline_id: pid })).result.pipeline_runs;
+    const ev = (await call({ type: "assist_pipeline/pipeline_debug/get", pipeline_id: pid, pipeline_run_id: runs[runs.length - 1].pipeline_run_id })).result.events;
+    let q = "", a = "";
+    for (const e of ev) {
+      if (e.type === "stt-end") q = e.data.stt_output.text;
+      if (e.type === "intent-end") a = e.data.intent_output.response.speech.plain.speech;
+    }
+    showCard(q, a);
+  } catch (e) { $("dbg").textContent = "card unavailable (pipeline log)"; }
+}
+function connect() {
+  ws = new WebSocket(WS_URL);
+  ws.onmessage = e => {
+    const d = JSON.parse(e.data);
+    if (d.type === "auth_required") ws.send(JSON.stringify({ type: "auth", access_token: TOKEN }));
+    else if (d.type === "auth_ok") {
+      const tb = document.getElementById("tokbox"); if (tb) tb.remove();
+      $("dbg").textContent = "";
+      call({ type: "get_states" }).then(r => r.result.forEach(update));
+      call({ type: "subscribe_events", event_type: "state_changed" });
+    } else if (d.type === "auth_invalid") {
+      try { localStorage.removeItem("hal_tok"); } catch (e) {}
+      TOKEN = null; ws.onclose = null; ws.close(); removeEventListener("pointerdown", talk);
+      $("dbg").textContent = ""; askToken("Token rejected. Check it and try again.");
+    } else if (d.type === "result" && cbs[d.id]) { cbs[d.id](d); delete cbs[d.id]; }
+    else if (d.type === "result" && d.id === runId && !d.success && !cancelled) fail(d.error && d.error.message);
+    else if (d.type === "event") { if (d.id === runId) onPipeline(d.event); else update(d.event.data.new_state); }
+  };
+  ws.onclose = () => { $("dbg").textContent = "reconnecting"; setTimeout(connect, 3000); };
+}
+
+/* ---------- Tap to talk: this page talks to Home Assistant's Assist pipeline directly ---------- */
+let runId = 0, handler = null, mic = null, player = null, q = "", queue = [], talking = false, cancelled = false, limitTimer = 0;
+const SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+function stopMic() { clearTimeout(limitTimer); if (mic) { mic.proc.disconnect(); mic.ac.close(); mic.stream.getTracks().forEach(t => t.stop()); mic = null; } }
+function endTalk(m) { stopMic(); clearWait(); talking = false; handler = null; queue = []; if (m) setMode(m); }
+function fail(msg) { endTalk("idle"); showCard("", "Sorry, " + (msg || "something went wrong")); }
+function sendAudio(i16) { const b = new Uint8Array(1 + i16.byteLength); b[0] = handler; b.set(new Uint8Array(i16.buffer), 1); ws.send(b); }
+function hideCard() { clearTimeout(cardTimer); $("card").classList.remove("on"); }
+let waitT1, waitT2, detached = false;
+function clearWait() { clearTimeout(waitT1); clearTimeout(waitT2); }
+function waitWatch() {                 // a slow request, such as a long playlist starting, must never leave it stuck thinking
+  clearWait();
+  waitT1 = setTimeout(() => { if (mode === "processing") showCard(q, "Still working on that…"); }, 20000);
+  waitT2 = setTimeout(() => { if (mode === "processing") stopWaiting("Still working on that in the background. The answer will show here when it's ready."); }, 120000);
+}
+function stopWaiting(msg) {            // tap while thinking, or a very long wait: go back to idle, but still show the answer if it arrives
+  detached = true; endTalk("idle"); if (msg) showCard(q, msg);
+}
+function cancelTalk() { hideCard(); cancelled = true; if (handler != null) ws.send(new Uint8Array([handler])); endTalk("idle"); }   // second tap while listening
+function finishSpeaking() { if (mode === "listening" && handler != null) ws.send(new Uint8Array([handler])); }
+let pipeIdCache = "";
+async function resolvePipeline() {         // the chosen assistant, else the one named in pipelineName, else null (= preferred)
+  if (CFG.pipelineId) return CFG.pipelineId;
+  if (!CFG.pipelineName) return null;
+  if (pipeIdCache) return pipeIdCache;
+  try {
+    const r = await call({ type: "assist_pipeline/pipeline/list" });
+    const p = r.success && ((r.result && r.result.pipelines) || []).find(x => String(x.name).toLowerCase() === CFG.pipelineName.toLowerCase());
+    if (p) pipeIdCache = p.id;
+    return p ? p.id : null;
+  } catch (e) { return null; }
+}
+async function talk() {
+  if (!$("settings").hidden) return;
+  if (mode === "responding") { player.pause(); endTalk("idle"); return; }     // tap while it speaks = stop
+  if (talking) { if (mode === "listening") cancelTalk(); else if (mode === "processing") stopWaiting(); return; }   // tap while listening = cancel; tap while thinking = stop waiting
+  if (!ws || ws.readyState !== 1) { showCard("", "Not connected to Home Assistant yet. Check the token."); return; }
+  if (!navigator.mediaDevices) { showCard("", "The microphone only works over https. Open this page from your https address."); return; }
+  player = player || new Audio(); player.src = SILENCE; player.play().catch(() => {});   // unlock audio on this tap
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    const ac = new AudioContext(), src = ac.createMediaStreamSource(stream), proc = ac.createScriptProcessor(4096, 1, 1), ratio = ac.sampleRate / 16000;
+    proc.onaudioprocess = e => {                                              // downsample to 16 kHz mono PCM
+      const inp = e.inputBuffer.getChannelData(0), out = new Int16Array(Math.floor(inp.length / ratio));
+      for (let i = 0; i < out.length; i++) {
+        let sum = 0, c = 0;
+        for (let j = Math.floor(i * ratio); j < Math.floor((i + 1) * ratio) && j < inp.length; j++) { sum += inp[j]; c++; }
+        const v = Math.max(-1, Math.min(1, sum / (c || 1))); out[i] = v < 0 ? v * 32768 : v * 32767;
+      }
+      handler == null ? queue.push(out) : sendAudio(out);
+    };
+    src.connect(proc); proc.connect(ac.destination);
+    mic = { ac, stream, proc }; talking = true; cancelled = false; detached = false; q = ""; queue = []; setMode("listening");
+    const pid = await resolvePipeline();
+    if (!talking) return;                                                      // cancelled while the assistant was being looked up
+    runId = mid++;
+    ws.send(JSON.stringify({ id: runId, type: "assist_pipeline/run", start_stage: "stt", end_stage: "tts", input: { sample_rate: 16000 }, ...(pid ? { pipeline: pid } : {}) }));
+    limitTimer = setTimeout(finishSpeaking, 12000);
+  } catch (e) { fail(e.name === "NotAllowedError" ? "I need microphone permission" : e.message); }
+}
+function onPipeline(ev) {
+  const d = ev.data || {};
+  if (cancelled) return;
+  if (detached) { if (ev.type === "intent-end") showCard(q, d.intent_output.response.speech.plain.speech); return; }   // gave up waiting: show the late answer quietly
+  if (ev.type === "run-start") { handler = d.runner_data.stt_binary_handler_id; queue.forEach(sendAudio); queue = []; }
+  else if (ev.type === "stt-end") { q = d.stt_output.text; stopMic(); setMode("processing"); waitWatch(); }
+  else if (ev.type === "intent-end") showCard(q, d.intent_output.response.speech.plain.speech);
+  else if (ev.type === "tts-end") {
+    setMode("responding"); player.onended = () => endTalk("idle");
+    player.src = new URL(d.tts_output.url, WS_URL.replace(/^ws/, "http")).href; player.play().catch(() => endTalk("idle"));
+  } else if (ev.type === "run-end") { if (mode !== "responding") setTimeout(() => endTalk("idle"), 1500); }
+  else if (ev.type === "error") fail(d.message);
+}
+
+function askToken(msg) {                                           // first screen: paste the access token
+  const old = document.getElementById("tokbox"); if (old) old.remove();
+  const box = document.createElement("div"); box.id = "tokbox";
+  box.style.cssText = "position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#020102;z-index:30;padding:24px;text-align:center";
+  box.addEventListener("pointerdown", e => e.stopPropagation());
+  box.innerHTML = (msg ? '<div style="color:#ff6b6b">' + msg + '</div>' : '') + '<div>Paste your Home Assistant long-lived access token</div><input id="tk" autocapitalize="off" spellcheck="false" style="width:100%;max-width:420px;box-sizing:border-box;padding:10px;font-size:16px"><button id="tkb" style="padding:10px 24px;font-size:16px">Save</button>';
+  document.body.appendChild(box);
+  $("tkb").onclick = () => { const v = $("tk").value.trim(); if (!v) return; TOKEN = v; try { localStorage.setItem("hal_tok", v); } catch (e) {} $("tkb").disabled = true; $("tkb").textContent = "Checking…"; connect(); addEventListener("pointerdown", talk); };   // screen stays up until Home Assistant accepts the token
+}
+/* ---------- Settings (menu button, top right) ---------- */
+function applyCfg() { document.documentElement.style.setProperty("--cs", CFG.clock || 1); }
+async function loadPipelines() {         // the picker lists the assistants set up in Home Assistant
+  const sel = $("s_pipe"), cur = CFG.pipelineId || "";
+  const fill = (list, pref, keep) => {
+    sel.textContent = "";
+    const add = (v, t) => { const o = document.createElement("option"); o.value = v; o.textContent = t; sel.appendChild(o); };
+    const pn = pref && list.find(p => p.id === pref);
+    const nm0 = CFG.pipelineName, hit = nm0 && list.some(p => String(p.name).toLowerCase() === nm0.toLowerCase());
+    add("", nm0 ? "Default (" + nm0 + (list.length && !hit ? ", not found: using preferred" : "") + ")" : "Preferred assistant" + (pn ? " (" + pn.name + ")" : ""));
+    list.forEach(p => add(p.id, p.name));
+    if (keep && !list.some(p => p.id === keep)) add(keep, "Saved choice (" + keep + ")");
+    sel.value = keep;
+  };
+  fill([], null, cur);                                                  // shows the saved choice straight away
+  if (!ws || ws.readyState !== 1) return;
+  try {
+    const r = await call({ type: "assist_pipeline/pipeline/list" });
+    if (r.success && r.result) fill(r.result.pipelines || [], r.result.preferred_pipeline, sel.value);
+  } catch (e) {}
+}
+function fillSat() {         // the picker lists the voice satellites Home Assistant knows about
+  const sel = $("s_sat"), cur = CFG.satellite || "", ids = Object.keys(states).filter(k => k.startsWith("assist_satellite.")).sort();
+  sel.textContent = "";
+  const add = (v, t) => { const o = document.createElement("option"); o.value = v; o.textContent = t; sel.appendChild(o); };
+  add("", "None (don't follow one)");
+  ids.forEach(id => add(id, (states[id].attributes.friendly_name || id) + " · " + id));
+  if (cur && !ids.includes(cur)) add(cur, "Saved choice (" + cur + ")");
+  sel.value = cur;
+}
+function openSettings() {
+  if (talking) cancelTalk();
+  $("s_card").checked = CFG.showCard; $("s_eye").value = Math.round((CFG.eye || 1) * 100);
+  $("s_motion").value = Math.round((CFG.motion ?? 1) * 100); $("s_clock").value = Math.round((CFG.clock || 1) * 100);
+  loadPipelines(); fillSat(); $("settings").hidden = false;
+}
+$("s_save").onclick = () => {
+  const o = { showCard: $("s_card").checked, eye: $("s_eye").value / 100, motion: $("s_motion").value / 100, clock: $("s_clock").value / 100, pipelineId: $("s_pipe").value.trim() || null, satellite: $("s_sat").value || null };
+  try { localStorage.setItem("hal_cfg", JSON.stringify(o)); } catch (e) {}
+  Object.assign(CFG, o); applyCfg(); $("settings").hidden = true;
+  if (CFG.satellite && states[CFG.satellite]) setMode(states[CFG.satellite].state);
+};
+$("s_close").onclick = () => { $("settings").hidden = true; };
+$("s_reset").onclick = () => { try { localStorage.removeItem("hal_cfg"); } catch (e) {} location.reload(); };
+$("s_forget").onclick = () => { try { localStorage.removeItem("hal_tok"); } catch (e) {} location.reload(); };
+const closeMenu = () => { $("menu").hidden = true; };          // the menu button: Settings and Close
+["menubtn", "menu"].forEach(id => $(id).addEventListener("pointerdown", e => e.stopPropagation()));      // taps here must not start talking
+$("menubtn").onclick = () => { $("menu").hidden = false; };
+$("menu").onclick = e => { if (e.target === $("menu")) closeMenu(); };
+$("m_set").onclick = () => { closeMenu(); openSettings(); };
+$("m_close").onclick = () => { closeMenu(); if (!$("settings").hidden) $("settings").hidden = true; else closeApp(); };   // Close: closes settings if open, otherwise the app
+function closeApp() {          // Close: go back to wherever this page was opened from; if there's nowhere to go back to, close the window
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+  try { if (window.top !== window && window.top.history.length > 1) { window.top.history.back(); return; } } catch (e) {}   // shown inside another page: go back there
+  if (history.length > 1) { history.back(); return; }
+  try { window.close(); } catch (e) {}                                           // opened in its own window or tab
+  setTimeout(() => {                                                             // still here, so the browser wouldn't close it
+    if (document.getElementById("closed")) return;
+    const o = document.createElement("div"); o.id = "closed";
+    o.style.cssText = "position:fixed;inset:0;z-index:100;background:#000;color:#777;display:flex;align-items:center;justify-content:center;font:14px Roboto,Segoe UI,sans-serif;letter-spacing:.12em";
+    o.textContent = "CLOSED \u00b7 TAP TO REOPEN"; o.addEventListener("pointerdown", e => e.stopPropagation()); o.onclick = () => location.reload(); document.body.appendChild(o);
+  }, 300);
+}
+
+applyCfg();
+
+if (DEMO) {                                       // tap to cycle states, with sample labels and card
+  const order = ["idle", "listening", "processing", "responding"]; let i = 0;
+  ["Solar · 1.9 kW", "Cooling · 18°", "Powerwall · 21%", "Living Room TV · off", "Lights · 4 on", "1 home"].forEach((t, k) => labelText[k] = t);
+  addEventListener("pointerdown", () => { setMode(order[++i % order.length]); /* card disabled: if (mode === "responding") showCard("What's the weather like outside?", "Storms, 21 degrees, with a high of 26 and a 95% chance of rain."); */ });
+  $("dbg").textContent = "demo: tap to cycle";
+} else if (TOKEN) { connect(); addEventListener("pointerdown", talk); }
+else askToken();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("hal-sw.js", { scope: "hal.html" }).catch(() => {});
+
+/* ---------- Full screen: the first tap enters it (browsers only allow this from a tap or click) ---------- */
+(function () {
+  const el = document.documentElement;
+  if (!el.requestFullscreen || matchMedia("(display-mode: fullscreen)").matches) return;
+  const go = () => { removeEventListener("pointerup", go, true); if (!document.fullscreenElement) el.requestFullscreen({ navigationUI: "hide" }).catch(() => {}); };
+  addEventListener("pointerup", go, true);
+})();
+</script>
+</body>
+</html>
