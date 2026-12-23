@@ -1,0 +1,31 @@
+{
+  "name": "Orb",
+  "short_name": "Orb",
+  "id": "orb.html",
+  "start_url": "orb.html",
+  "scope": "orb.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#03040c",
+  "theme_color": "#03040c",
+  "icons": [
+    {
+      "src": "orb-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "orb-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "orb-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

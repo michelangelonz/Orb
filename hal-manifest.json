@@ -1,0 +1,31 @@
+{
+  "name": "HAL",
+  "short_name": "HAL",
+  "id": "hal.html",
+  "start_url": "hal.html",
+  "scope": "hal.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#020102",
+  "theme_color": "#020102",
+  "icons": [
+    {
+      "src": "hal-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "hal-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "hal-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
