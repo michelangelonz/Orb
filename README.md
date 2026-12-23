@@ -131,3 +131,5 @@ The [user guide](orb_guide.pdf) covers more.
 ## Licence
 
 [MIT License](LICENSE)
+
+Images and other material belonging to other parties aren't covered by it and stay under their owners' own licences. See the [notice](NOTICE.md).
