@@ -781,7 +781,7 @@
   </fieldset>
   </div>
   <div class="sbar"><button id="s_save">Save</button><button id="s_close">Close</button><span class="sp"></span>
-  <small class="ver">Orb version 1.96</small></div>
+  <small class="ver">Orb version 1.97</small></div>
 </div></div>
 <div id="toast"></div>
 <div id="hint">TAP THE ORB TO TALK</div>
@@ -2490,7 +2490,7 @@ function addType(text){ // returns the value to store for what was typed
 const FIELDS=['name','ip','mac','place','notes'];
 function showInfo(n){
   shown=n;hideCard();
-  if(n.isNew){delete n.isNew;snap=ser();store()}          // seen now
+  if(n.isNew){delete n.isNew;delete n.unsaid;snap=ser();store()}          // seen now
   FIELDS.forEach(k=>$('i_'+k).value=n[k]||'');
   $('i_type').replaceChildren(...typeOptions(n.type));$('i_type').value=n.type;$('i_newtype').value='';$('i_wifi').value=n.wifi?'1':'';
   $('i_parent').replaceChildren(new Option('Nothing',''),...nodes.filter(x=>!below(x,n)).map(x=>new Option(x.name,x.id)));
@@ -2606,16 +2606,27 @@ const info=$('nminfo');
 function syncStates(quiet){
   if(!nodes.some(n=>n.src)||!states[source()]||drag)return;
   build(records(states[source()].attributes));
-  if(!quiet)added.forEach(n=>n.isNew=true);
+  if(!quiet)added.forEach(n=>{n.isNew=true;n.unsaid=true});
   snap=ser();layout();store();
-  if(!quiet&&added.length&&cfg.announce)announceNew(added.map(n=>n.name));
+  if(!quiet&&added.length)tell();
+}
+let tellTimer=0;
+function tell(wait=1500){          // say who has joined, only while the map is showing and no conversation is under way
+  clearTimeout(tellTimer);
+  tellTimer=setTimeout(()=>{
+    const list=nodes.filter(n=>n.unsaid);
+    if(!isOpen()||!cfg.announce||!list.length)return;
+    if(talking||mode!=='idle'||!ws||ws.readyState!==1){tell(3000);return}
+    list.forEach(n=>delete n.unsaid);snap=ser();store();
+    sayNew(list.map(n=>n.name));
+  },wait);
 }
 function open(){
   const fromOrb=$('settings').hidden&&!curPage&&!calmMotion();
   if(!$('settings').hidden)hideSettings(true);
   if(curPage)closePage();
   if(!isOpen()){
-    const reversing=!cv.hidden;if(!reversing){morph=fromOrb?0:1;launched.clear();if(!fromOrb)flight(nodes).forEach((v,id)=>launched.add(id))}closing=false;cv.style.pointerEvents='';if($("hint")){hintText=$("hint").textContent;$("hint").textContent="TAP EMPTY SPACE TO TALK";}cv.hidden=false;layout();syncStates();if(!reversing){last=0;requestAnimationFrame(frame)}}
+    const reversing=!cv.hidden;if(!reversing){morph=fromOrb?0:1;launched.clear();if(!fromOrb)flight(nodes).forEach((v,id)=>launched.add(id))}closing=false;cv.style.pointerEvents='';if($("hint")){hintText=$("hint").textContent;$("hint").textContent="TAP EMPTY SPACE TO TALK";}cv.hidden=false;layout();syncStates();tell(MORPH_SECONDS*1000+300);if(!reversing){last=0;requestAnimationFrame(frame)}}
   return true;
 }
 function shut(){closing=false;morph=1;cv.hidden=true;cv.style.pointerEvents=''}
@@ -2788,14 +2799,8 @@ function netAnswer(text) {                  // on the map page: "show the server
   else run("intent", text);
 }
 
-let toSay = [], sayTimer = 0;
-function announceNew(names) {               // say that devices have joined; waits for any conversation to finish
-  toSay.push(...names); clearTimeout(sayTimer); sayTimer = setTimeout(sayNew, 1500);
-}
-async function sayNew() {
-  if (!toSay.length) return;
-  if (talking || mode !== "idle" || !ws || ws.readyState !== 1) { sayTimer = setTimeout(sayNew, 3000); return; }
-  const names = toSay.splice(0), some = names.slice(0, 3), more = names.length - some.length;
+async function sayNew(names) {               // speaks that devices have joined the network
+  const some = names.slice(0, 3), more = names.length - some.length;
   const list = more ? some.join(", ") + " and " + more + " more" : some.length > 1 ? some.slice(0, -1).join(", ") + " and " + some[some.length - 1] : some[0];
   const text = names.length === 1 ? "A new device, " + list + ", has joined your network." : names.length + " new devices have joined your network: " + list + ".";
   showCard("", text);
@@ -3508,7 +3513,7 @@ const NET_KEYS = ["netmap.v1", "netmap.cfg", "netmap.types", "netmap.gone"];
 $("s_reset").onclick = () => { if (!confirm("Reset all settings and clear the network map?")) return; try { ["orb_cfg", ...NET_KEYS].forEach(k => localStorage.removeItem(k)); } catch (e) {} location.reload(); };
 $("s_export").onclick = () => {          // download this device's saved settings as a file (the token is not included)
   let saved = {}; try { saved = JSON.parse(localStorage.getItem("orb_cfg") || "{}"); } catch (e) {}
-  const blob = new Blob([JSON.stringify({ app: "orb", version: "1.96", exported: new Date().toISOString(), settings: saved, network: Object.fromEntries(NET_KEYS.map(k => [k, localStorage.getItem(k)]).filter(x => x[1])) }, null, 2)], { type: "application/json" });
+  const blob = new Blob([JSON.stringify({ app: "orb", version: "1.97", exported: new Date().toISOString(), settings: saved, network: Object.fromEntries(NET_KEYS.map(k => [k, localStorage.getItem(k)]).filter(x => x[1])) }, null, 2)], { type: "application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "orb-settings-" + new Date().toISOString().slice(0, 10) + ".json";
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   toast(Object.keys(saved).length || localStorage.getItem("netmap.v1") ? "Settings exported" : "Nothing saved yet: tap Save first, then export");
