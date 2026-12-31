@@ -781,7 +781,7 @@
   </fieldset>
   </div>
   <div class="sbar"><button id="s_save">Save</button><button id="s_close">Close</button><span class="sp"></span>
-  <small class="ver">Orb version 1.97</small></div>
+  <small class="ver">Orb version 1.98</small></div>
 </div></div>
 <div id="toast"></div>
 <div id="hint">TAP THE ORB TO TALK</div>
@@ -2488,6 +2488,10 @@ function addType(text){ // returns the value to store for what was typed
   return text;
 }
 const FIELDS=['name','ip','mac','place','notes'];
+function linkText(n){
+  const up=nodes.find(x=>x.id===n.parent),down=nodes.filter(x=>x.parent===n.id).map(x=>x.name);
+  return typeName(n.type)+(up?', '+(n.wifi?'Wi-Fi':'wired')+' to '+up.name:'')+(down.length?'. Connected to it: '+down.join(', '):'');
+}
 function showInfo(n){
   shown=n;hideCard();
   if(n.isNew){delete n.isNew;delete n.unsaid;snap=ser();store()}          // seen now
@@ -2499,8 +2503,7 @@ function showInfo(n){
   if(n.online!==undefined)extra.unshift(['Status',n.online?'Online':'Offline']);
   $('iattrs').replaceChildren(...extra.flatMap(([k,v])=>['dt','dd'].map((tag,i)=>Object.assign(document.createElement(tag),{textContent:i?v:k}))));
   $('ititle').textContent=n.name;$('ierr').textContent='';
-  const up=nodes.find(x=>x.id===n.parent),down=nodes.filter(x=>x.parent===n.id).map(x=>x.name);
-  $('ilink').textContent=typeName(n.type)+(up?', '+(n.wifi?'Wi-Fi':'wired')+' to '+up.name:'')+(down.length?'. Connected to it: '+down.join(', '):'');
+  $('ilink').textContent=linkText(n);
   $('nminfo').hidden=false;
 }
 function closeInfo(){shown=null;$('nminfo').hidden=true}
@@ -2511,21 +2514,22 @@ function rename(n,name){
   n.name=name;return '';
 }
 const findNode=text=>[...nodes].sort((a,b)=>b.name.length-a.name.length).find(n=>norm(n.name)&&norm(text).includes(norm(n.name)));
+let lastSaid=null;                 // the device last spoken about, so "rename it" still works
 function command(t){
   let m;
   if(shown&&/^close\b/i.test(t)){closeInfo();return true}
   if(m=t.match(/^(?:rename|change the name of)\s+(?:(.+?)\s+)?to\s+(.+)$/i)){
-    const n=!m[1]||/^(it|this)$/i.test(m[1])?shown:findNode(m[1]);
+    const n=!m[1]||/^(it|this)$/i.test(m[1])?shown||(nodes.includes(lastSaid)?lastSaid:null):findNode(m[1]);
     if(!n){say('I could not find that device.');return true}
     const err=rename(n,cap(m[2]));
-    if(!err){refresh();showInfo(n)}
+    if(!err){lastSaid=n;refresh();if(shown)showInfo(n)}
     say(err||'Renamed to '+n.name+'.');return true;
   }
   const asked=/^(show|open|details|tell me about|find|what is|where is)\b/i.test(t);
     const n=findNode(t);
   if(!asked||!n)return false;
-  showInfo(n);
-  say(n.name+'. '+(n.online===undefined?'':n.online?'Online. ':'Offline. ')+$('ilink').textContent+(n.ip?'. IP address '+n.ip:'')+(n.place?'. Location '+n.place:''));
+  closeInfo();lastSaid=n;      // answered by voice and the message box; tapping the device opens the rest
+  say(n.name+'. '+(n.online===undefined?'':n.online?'Online. ':'Offline. ')+linkText(n)+(n.ip?'. IP address '+n.ip:'')+(n.place?'. Location '+n.place:'')+'. Click on the device for more.');
   return true;
 }
 /* ---------- the orb turns into the map, and back, drawn the way each skin draws Orb's panels ---------- */
@@ -3513,7 +3517,7 @@ const NET_KEYS = ["netmap.v1", "netmap.cfg", "netmap.types", "netmap.gone"];
 $("s_reset").onclick = () => { if (!confirm("Reset all settings and clear the network map?")) return; try { ["orb_cfg", ...NET_KEYS].forEach(k => localStorage.removeItem(k)); } catch (e) {} location.reload(); };
 $("s_export").onclick = () => {          // download this device's saved settings as a file (the token is not included)
   let saved = {}; try { saved = JSON.parse(localStorage.getItem("orb_cfg") || "{}"); } catch (e) {}
-  const blob = new Blob([JSON.stringify({ app: "orb", version: "1.97", exported: new Date().toISOString(), settings: saved, network: Object.fromEntries(NET_KEYS.map(k => [k, localStorage.getItem(k)]).filter(x => x[1])) }, null, 2)], { type: "application/json" });
+  const blob = new Blob([JSON.stringify({ app: "orb", version: "1.98", exported: new Date().toISOString(), settings: saved, network: Object.fromEntries(NET_KEYS.map(k => [k, localStorage.getItem(k)]).filter(x => x[1])) }, null, 2)], { type: "application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "orb-settings-" + new Date().toISOString().slice(0, 10) + ".json";
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   toast(Object.keys(saved).length || localStorage.getItem("netmap.v1") ? "Settings exported" : "Nothing saved yet: tap Save first, then export");
