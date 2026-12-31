@@ -759,6 +759,9 @@
     <label class="chk"><input type="checkbox" id="nm_l_place"> Location</label>
     <label class="chk"><input type="checkbox" id="nm_l_status"> Online or offline</label>
   </fieldset>
+  <fieldset class="sgrp"><legend>New devices</legend>
+    <label class="chk"><input type="checkbox" id="nm_announce"> Say when one joins</label>
+  </fieldset>
   <fieldset class="sgrp"><legend>Map size and motion</legend>
     <label>Node spacing <input type="range" id="nm_space" min="70" max="200" step="5"></label>
     <label>Sphere size <input type="range" id="nm_size" min="60" max="160" step="10"></label>
@@ -778,7 +781,7 @@
   </fieldset>
   </div>
   <div class="sbar"><button id="s_save">Save</button><button id="s_close">Close</button><span class="sp"></span>
-  <small class="ver">Orb version 1.94</small></div>
+  <small class="ver">Orb version 1.96</small></div>
 </div></div>
 <div id="toast"></div>
 <div id="hint">TAP THE ORB TO TALK</div>
@@ -2088,6 +2091,7 @@ function drawCardFx() {
 }
 function showCard(q, a, resp) {
   if (!CFG.showCard || (!q && !a)) return;
+  if (!$("page").hidden || !$("settings").hidden || !$("nminfo").hidden) return;          // a page or the details box is open: just speak
   $("room").textContent = "AI / " + (CFG.room || friendly || "ASSISTANT").toUpperCase();
   $("q").textContent = q ? "“" + q + "”" : ""; $("a").textContent = a || "";
   const card = $("card"), setVisual = v => {
@@ -2176,6 +2180,7 @@ const CK='netmap.cfg';
 let cfg={size:100,motion:50,space:140};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem(CK)))}catch(e){}
 cfg.labels={name:true,ip:false,mac:false,place:false,status:false,...cfg.labels};
+if(cfg.announce===undefined)cfg.announce=true;
 const KEY='netmap.v1';
 let nodes=[];
 try{nodes=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
@@ -2227,6 +2232,7 @@ function labelLines(n){
   if(!nodes.length)return [n.name];
   const on=cfg.labels||{name:true};
   const lines=[on.name&&n.name,on.ip&&n.ip,on.mac&&n.mac,on.place&&n.place,on.status&&n.online!==undefined&&(n.online?'Online':'Offline')].filter(Boolean);
+  if(n.isNew)lines.push('New');
   return [...new Set(lines)];
 }
 function frame(now){
@@ -2307,7 +2313,11 @@ function frame(now){
     }
     T.sat=sat;
   });
-  g.globalAlpha=1;g.globalCompositeOperation='source-over';g.textAlign='center';g.font='12px '+T.font;
+  g.globalAlpha=1;g.globalCompositeOperation='source-over';
+  list.forEach(n=>{if(!n.isNew)return;const p=pr.get(n.id),beat=(t*.8)%1,r=14*p.f*cfg.size/100;          // a new device sends out a ring until it is tapped
+    g.lineWidth=2;g.globalAlpha=rv.node(n.id);g.strokeStyle=blue(.9,75);g.beginPath();g.arc(p.x,p.y,r,0,7);g.stroke();
+    g.strokeStyle=blue(.8*(1-beat),75);g.beginPath();g.arc(p.x,p.y,r*(1+beat*1.4),0,7);g.stroke()});
+  g.globalAlpha=1;g.textAlign='center';g.font='12px '+T.font;
   list.forEach(n=>{const p=pr.get(n.id);g.globalAlpha=(.45+.55*p.depth)*(n.online===false?.5:1)*rv.node(n.id);g.fillStyle=T.tx;labelLines(n).forEach((line,i)=>g.fillText(line,p.x,p.y+22*p.f*cfg.size/100+i*14));g.globalAlpha=1});
   if(morph<1)drawMorph(list,pr);
 }
@@ -2420,9 +2430,11 @@ function reading(o){
   };
 }
 const keyOf=r=>(r.mac||r.ip||r.name).toLowerCase();
+let added=[];
 function build(list){
+  added=[];
   const found=list.map(reading).filter(r=>r.name&&!gone.includes(keyOf(r)));
-  const fresh=[];
+  const fresh=[],seen=new Set();
   const create=n=>{n.id=Math.max(0,...nodes.map(x=>x.id))+1;nodes.push(n);return n};
   const match=r=>nodes.find(n=>n.src===keyOf(r))||nodes.find(n=>(r.mac&&n.mac===r.mac)||(!n.src&&norm(n.name)===norm(r.name)));
   let router=nodes.find(n=>n.type==='router');
@@ -2430,7 +2442,7 @@ function build(list){
   for(const r of found.sort((a,b)=>order[a.type]-order[b.type])){
     let n=match(r);
     if(n){ // keep the user's own edits, refresh what Home Assistant knows
-      n.src=keyOf(r);n.attrs=r.attrs;n.online=r.online;
+      n.src=keyOf(r);n.attrs=r.attrs;n.online=r.online;seen.add(n);
       if(r.ip)n.ip=r.ip;
       if(r.mac)n.mac=r.mac;
       continue;
@@ -2439,9 +2451,10 @@ function build(list){
     let name=r.name;for(let i=2;nodes.some(x=>norm(x.name)===norm(name));i++)name=r.name+' '+i;
     n=create({name,type,parent:null,wifi:r.wifi,ip:r.ip,mac:r.mac,place:r.place,online:r.online,attrs:r.attrs,src:keyOf(r)});
     if(type==='router')router=n;
-    fresh.push([n,r.via]);
+    fresh.push([n,r.via]);seen.add(n);added.push(n);
   }
   if(!found.length)return 0;
+  nodes.forEach(n=>{if(n.src&&!seen.has(n))n.online=false});          // no longer in the sensor's list
   if(!router){router=create({name:'Router',type:'router',parent:null});nodes.unshift(nodes.pop())}
   let sw=nodes.find(n=>n.type==='switch');
   if(!sw)sw=create({name:'Switch',type:'switch',parent:router.id});
@@ -2476,7 +2489,8 @@ function addType(text){ // returns the value to store for what was typed
 }
 const FIELDS=['name','ip','mac','place','notes'];
 function showInfo(n){
-  shown=n;
+  shown=n;hideCard();
+  if(n.isNew){delete n.isNew;snap=ser();store()}          // seen now
   FIELDS.forEach(k=>$('i_'+k).value=n[k]||'');
   $('i_type').replaceChildren(...typeOptions(n.type));$('i_type').value=n.type;$('i_newtype').value='';$('i_wifi').value=n.wifi?'1':'';
   $('i_parent').replaceChildren(new Option('Nothing',''),...nodes.filter(x=>!below(x,n)).map(x=>new Option(x.name,x.id)));
@@ -2589,7 +2603,13 @@ let netPipe=null,shown=null,hintText="";
 const saveNet=()=>{try{localStorage.setItem(CK,JSON.stringify(cfg))}catch(e){}};
 const isOpen=()=>!cv.hidden&&!closing;
 const info=$('nminfo');
-function syncStates(){if(nodes.some(n=>n.src)&&states[source()]&&!drag){build(records(states[source()].attributes));snap=ser();layout();store()}}
+function syncStates(quiet){
+  if(!nodes.some(n=>n.src)||!states[source()]||drag)return;
+  build(records(states[source()].attributes));
+  if(!quiet)added.forEach(n=>n.isNew=true);
+  snap=ser();layout();store();
+  if(!quiet&&added.length&&cfg.announce)announceNew(added.map(n=>n.name));
+}
 function open(){
   const fromOrb=$('settings').hidden&&!curPage&&!calmMotion();
   if(!$('settings').hidden)hideSettings(true);
@@ -2644,13 +2664,15 @@ const LABELS=['name','ip','mac','place','status'];
 function fillSettings(){
   $('nm_source').value=source();
   LABELS.forEach(k=>$('nm_l_'+k).checked=cfg.labels[k]);
+  $('nm_announce').checked=cfg.announce;
   for(const k of ['space','size','motion'])$('nm_'+k).value=cfg[k];
 }
 function saveSettings(){
   cfg.source=$('nm_source').value.trim().toLowerCase()||DEFAULT_SOURCE;
   LABELS.forEach(k=>cfg.labels[k]=$('nm_l_'+k).checked);
+  cfg.announce=$('nm_announce').checked;
   for(const k of ['space','size','motion'])cfg[k]=+$('nm_'+k).value;
-  saveNet();syncStates();
+  saveNet();syncStates(true);
 }
 async function autoSetup(){
   saveSettings();open();gone=[];saveGone();
@@ -2681,7 +2703,7 @@ function heard(text){ // returns true when the map handled it
   return true;
 }
 return {open,close,isOpen,menuItems,fillSettings,saveSettings,heard,spoken:()=>netSpoken,
-  sync:id=>{if(isOpen()&&id===source())syncStates()},
+  sync:id=>{if(id===source())syncStates()},
   first:()=>!nodes.length};
 })();
 
@@ -2764,6 +2786,24 @@ function netAnswer(text) {                  // on the map page: "show the server
   const run = (start_stage, words) => { runId = mid++; ws.send(JSON.stringify({ id: runId, type: "assist_pipeline/run", start_stage, end_stage: "tts", input: { text: words }, ...(netPipe ? { pipeline: netPipe } : {}) })); };
   if (NET.heard(text)) { const reply = NET.spoken() || "Done."; showCard(text, reply); run("tts", reply); }
   else run("intent", text);
+}
+
+let toSay = [], sayTimer = 0;
+function announceNew(names) {               // say that devices have joined; waits for any conversation to finish
+  toSay.push(...names); clearTimeout(sayTimer); sayTimer = setTimeout(sayNew, 1500);
+}
+async function sayNew() {
+  if (!toSay.length) return;
+  if (talking || mode !== "idle" || !ws || ws.readyState !== 1) { sayTimer = setTimeout(sayNew, 3000); return; }
+  const names = toSay.splice(0), some = names.slice(0, 3), more = names.length - some.length;
+  const list = more ? some.join(", ") + " and " + more + " more" : some.length > 1 ? some.slice(0, -1).join(", ") + " and " + some[some.length - 1] : some[0];
+  const text = names.length === 1 ? "A new device, " + list + ", has joined your network." : names.length + " new devices have joined your network: " + list + ".";
+  showCard("", text);
+  player = player || new Audio(); talking = true; cancelled = false; detached = false; q = ""; queue = []; setMode("processing");
+  const id = runId = mid++, pid = await resolvePipeline();
+  if (!talking || runId !== id) return;
+  ws.send(JSON.stringify({ id, type: "assist_pipeline/run", start_stage: "tts", end_stage: "tts", input: { text }, ...(pid ? { pipeline: pid } : {}) }));
+  setTimeout(() => { if (runId === id && mode === "processing") endTalk("idle"); }, 15000);
 }
 
 function askToken(msg) {                                           // first screen: paste the access token; msg says why it is shown again
@@ -3419,7 +3459,7 @@ function fillSat() {         // the picker lists the voice satellites Home Assis
   if (cur && !ids.includes(cur)) add(cur, "Saved choice (" + cur + ")");
   sel.value = cur;
 }
-function openSettings() {
+function openSettings() { hideCard();
   if (talking) cancelTalk();
   $("nminfo").hidden = true; NET.fillSettings();
   $("s_perf").value = CFG.perf || "auto"; $("s_perf").options[0].textContent = "Auto (now " + perfLevel().charAt(0).toUpperCase() + perfLevel().slice(1) + ")";
@@ -3468,7 +3508,7 @@ const NET_KEYS = ["netmap.v1", "netmap.cfg", "netmap.types", "netmap.gone"];
 $("s_reset").onclick = () => { if (!confirm("Reset all settings and clear the network map?")) return; try { ["orb_cfg", ...NET_KEYS].forEach(k => localStorage.removeItem(k)); } catch (e) {} location.reload(); };
 $("s_export").onclick = () => {          // download this device's saved settings as a file (the token is not included)
   let saved = {}; try { saved = JSON.parse(localStorage.getItem("orb_cfg") || "{}"); } catch (e) {}
-  const blob = new Blob([JSON.stringify({ app: "orb", version: "1.94", exported: new Date().toISOString(), settings: saved, network: Object.fromEntries(NET_KEYS.map(k => [k, localStorage.getItem(k)]).filter(x => x[1])) }, null, 2)], { type: "application/json" });
+  const blob = new Blob([JSON.stringify({ app: "orb", version: "1.96", exported: new Date().toISOString(), settings: saved, network: Object.fromEntries(NET_KEYS.map(k => [k, localStorage.getItem(k)]).filter(x => x[1])) }, null, 2)], { type: "application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "orb-settings-" + new Date().toISOString().slice(0, 10) + ".json";
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   toast(Object.keys(saved).length || localStorage.getItem("netmap.v1") ? "Settings exported" : "Nothing saved yet: tap Save first, then export");
