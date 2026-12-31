@@ -21,7 +21,7 @@
   #card{z-index:6;position:fixed;left:50%;bottom:calc(6% + env(safe-area-inset-bottom,0px));width:min(92%,640px);transform:translateX(-50%);box-sizing:border-box;
     padding:16px 20px;--cc:#7f9cff;border:1px solid #7f9cff88;border-radius:20px;background:linear-gradient(180deg,#06152eb4,#0a2d57b4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
     box-shadow:0 0 26px #6a7cff44,inset 0 0 22px #ffffff10;opacity:0;scale:.96;transition:opacity .5s,scale .5s;pointer-events:none}
-  #card.on{opacity:1;scale:1;transition:opacity .6s .7s,scale .6s .7s}      /* fades in after the particles have gathered */
+  #card.on{opacity:1;scale:1;transition:opacity .6s .7s,scale .6s .7s}      
   #cbody{display:flex;align-items:center;gap:16px}
   #cimg{flex:none;width:96px;text-align:center;font-size:12px;opacity:.9}
   #cimg:empty{display:none}
@@ -32,7 +32,7 @@
   #dbg{position:fixed;left:10px;bottom:6px;font-size:11px;opacity:.35}
   #hud{display:none}
   body.hud #hud{display:flex}
-  /* ---------- HUD skin ---------- */
+  
   html.hud,body.hud{background:#01070d;color:#9fe8ff;font-family:Bahnschrift,"DIN Alternate",Eurostile,"Segoe UI",system-ui,sans-serif}
   body.hud #clock{font-weight:300;letter-spacing:.06em;text-shadow:0 0 12px #3cc8ff88}
   body.hud #date{letter-spacing:.14em;text-transform:uppercase;opacity:.6}
@@ -62,26 +62,26 @@
     body.hud #card{left:3.5%;bottom:6%;transform:none;width:min(34%,420px)}
     body.hud #hint{left:49%;width:34%;text-align:center}
   }
-  #settings{position:fixed;inset:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));z-index:20;border:1px solid #7f9cff88;border-radius:20px;box-shadow:0 0 26px #6a7cff44,inset 0 0 22px #ffffff0c;background:linear-gradient(180deg,#06152eb4,#0a2d57b4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow:auto;display:flex;justify-content:center;padding:8px 18px 18px;touch-action:pan-y;user-select:text;-webkit-user-select:text}
-  #settings[hidden]{display:none}
-  #settings .scols,#settings .scol{display:contents}
-  @media (min-aspect-ratio:11/10){                                       /* tablet landscape: columns across the screen, like the pages */
-    #settings .scols{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-    #settings .scol{display:flex;flex-direction:column;gap:14px;min-width:0}
-    #settings .scol.wide{grid-column:1/-1}
+  #settings,#nminfo{position:fixed;inset:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));z-index:20;border:1px solid #7f9cff88;border-radius:20px;box-shadow:0 0 26px #6a7cff44,inset 0 0 22px #ffffff0c;background:linear-gradient(180deg,#06152eb4,#0a2d57b4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow:auto;display:flex;justify-content:center;padding:8px 18px 18px;touch-action:pan-y;user-select:text;-webkit-user-select:text}
+  #settings[hidden],#nminfo[hidden]{display:none}
+  #settings .scols,#settings .scol,#nminfo .scols,#nminfo .scol{display:contents}
+  @media (min-aspect-ratio:11/10){                                       
+    #settings .scols,#nminfo .scols{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+    #settings .scol,#nminfo .scol{display:flex;flex-direction:column;gap:14px;min-width:0}
+    #settings .scol.wide,#nminfo .scol.wide{grid-column:1/-1}
   }
-  @media (min-aspect-ratio:11/10) and (min-width:1100px){#settings .scols{grid-template-columns:1fr 1fr 1.5fr}#settings .scol.wide{grid-column:auto}}
-  #settings .panel{width:100%;display:flex;flex-direction:column;gap:14px;font-size:15px;height:max-content}
-  #settings h2{margin:0;font-weight:400}
-  #settings label{display:flex;flex-direction:column;gap:6px;opacity:.9}
-  #settings label.chk{flex-direction:row;align-items:center;gap:10px}
-  #settings input:not([type=checkbox]):not([type=range]),#settings textarea{width:100%;box-sizing:border-box;padding:9px;font-size:15px;background:#0b0d1a;color:#e8e6f5;border:1px solid #3a3f66;border-radius:8px}
-  #settings textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
-  #settings .row{display:flex;gap:10px}
-  #settings button{flex:1;padding:11px;font-size:15px;color:#e8e6f5;background:#1b1f3d;border:1px solid #4a50a0;border-radius:10px}
-  #settings small{opacity:.55}
-  #settings small.ver{display:block;text-align:right;font-size:11px;opacity:.4;letter-spacing:.06em}
-  #page{position:fixed;inset:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));z-index:15;border:1px solid #7f9cff88;border-radius:20px;box-shadow:0 0 26px #6a7cff44,inset 0 0 22px #ffffff0c;background:linear-gradient(180deg,#06152eb4,#0a2d57b4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column;padding:8px 18px 18px;overflow:auto;touch-action:pan-y}            /* a large message box, a little in from the screen edges */
+  @media (min-aspect-ratio:11/10) and (min-width:1100px){#settings .scols,#nminfo .scols{grid-template-columns:1fr 1fr 1.5fr}#settings .scol.wide,#nminfo .scol.wide{grid-column:auto}}
+  #settings .panel,#nminfo .panel{width:100%;display:flex;flex-direction:column;gap:14px;font-size:15px;height:max-content}
+  #settings h2,#nminfo h2{margin:0;font-weight:400}
+  #settings label,#nminfo label{display:flex;flex-direction:column;gap:6px;opacity:.9}
+  #settings label.chk,#nminfo label.chk{flex-direction:row;align-items:center;gap:10px}
+  #settings input:not([type=checkbox]):not([type=range]),#settings textarea,#nminfo input:not([type=checkbox]):not([type=range]),#nminfo textarea{width:100%;box-sizing:border-box;padding:9px;font-size:15px;background:#0b0d1a;color:#e8e6f5;border:1px solid #3a3f66;border-radius:8px}
+  #settings textarea,#nminfo textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+  #settings .row,#nminfo .row{display:flex;gap:10px}
+  #settings button,#nminfo button{flex:1;padding:11px;font-size:15px;color:#e8e6f5;background:#1b1f3d;border:1px solid #4a50a0;border-radius:10px}
+  #settings small,#nminfo small{opacity:.55}
+  #settings small.ver,#nminfo small.ver{display:block;text-align:right;font-size:11px;opacity:.4;letter-spacing:.06em}
+  #page{position:fixed;inset:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));z-index:15;border:1px solid #7f9cff88;border-radius:20px;box-shadow:0 0 26px #6a7cff44,inset 0 0 22px #ffffff0c;background:linear-gradient(180deg,#06152eb4,#0a2d57b4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column;padding:8px 18px 18px;overflow:auto;touch-action:pan-y}            
   #page[hidden]{display:none}
   #fxc{z-index:25;pointer-events:none}
   .phead{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:300;margin-bottom:14px}
@@ -121,7 +121,7 @@
   .tile.full{grid-column:1/-1}
   .tile canvas{position:static;display:block;width:100%;height:64px}
   .tile input[type=range]{width:100%;margin:4px 0 0;accent-color:#8a7cff}
-  #settings .row input{flex:2;width:auto;min-width:0}
+  #settings .row input,#nminfo .row input{flex:2;width:auto;min-width:0}
   .cal{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
   .cal .dow{font-size:11px;letter-spacing:.1em;opacity:.6;text-align:center;padding:2px 0}
   .cal .day{min-height:74px;padding:3px;border-radius:8px;background:#0a2140aa;border:1px solid #17406e;overflow:hidden;display:flex;flex-direction:column;gap:2px}
@@ -130,7 +130,7 @@
   .cal .today .dn{background:#2fb8e8;color:#04121f;font-weight:700}
   .cal .ev{font-size:9.5px;line-height:1.25;padding:1px 3px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#04121f}
   .cal .more{font-size:9px;opacity:.7}
-  @media (max-width:600px){.cal .ev{height:5px;padding:0;font-size:0}.cal .ev .s,.cal .ev span{display:none}}   /* phones: colour bars only, tablets show the text */
+  @media (max-width:600px){.cal .ev{height:5px;padding:0;font-size:0}.cal .ev .s,.cal .ev span{display:none}}   
   .cal .day{cursor:pointer}.cal .day.sel{outline:2px solid #2fb8e8;outline-offset:-1px}
   .agenda{grid-column:1/-1;margin-top:6px;padding:10px 12px;border-radius:12px;background:#0a2140aa;border:1px solid #17406e}
   .agenda h4{margin:0 0 6px;font-size:14px;font-weight:500;letter-spacing:.02em}
@@ -154,42 +154,42 @@
   #camview img{max-width:100%;max-height:100%;object-fit:contain}
   #toast{position:fixed;left:50%;bottom:calc(10% + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;max-width:86%;padding:10px 18px;border:1px solid #7f9cffaa;border-radius:12px;background:#0b0d1aee;font-size:15px;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s}
   #toast.on{opacity:1}
-  #settings .grp{display:flex;flex-direction:column;gap:8px}
-  #settings .shead{display:flex;align-items:center;gap:12px}
-  #settings .shead h2{flex:1;font-size:24px;font-weight:300}
-  #settings .shead .hbtn{flex:none;width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:50%}
-  body.hud #settings .shead .hbtn{border-radius:0}
-  #settings .sgrp{margin:0;min-width:0;display:flex;flex-direction:column;gap:14px;padding:14px 16px 16px;border:1px solid #3a3f6699;border-radius:14px;background:#ffffff06}
-  #settings .sgrp legend{padding:0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8fe3ff}
-  body.hud #settings .sgrp{border-radius:0;border-color:#3cc8ff55;background:linear-gradient(180deg,#04283a44,#02121c66);position:relative}
-  body.hud #settings .sgrp legend{color:#5fe0ff;letter-spacing:.22em}
-  body.particle #settings .sgrp{border-color:#5fb8ff33}
-  body.particle #settings .sgrp legend{color:#bfe6ff}
-  body.dust #settings .sgrp{border-color:#6fd6cf33}
-  body.dust #settings .sgrp legend{color:#ffd2b8}
-  body.liquid #settings .sgrp{border-color:#6fe3ff33}
-  body.liquid #settings .sgrp legend{color:#c8f4ff}
+  #settings .grp,#nminfo .grp{display:flex;flex-direction:column;gap:8px}
+  #settings .shead,#nminfo .shead{display:flex;align-items:center;gap:12px}
+  #settings .shead h2,#nminfo .shead h2{flex:1;font-size:24px;font-weight:300}
+  #settings .shead .hbtn,#nminfo .shead .hbtn{flex:none;width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:50%}
+  body.hud #settings .shead .hbtn,body.hud #nminfo .shead .hbtn{border-radius:0}
+  #settings .sgrp,#nminfo .sgrp{margin:0;min-width:0;display:flex;flex-direction:column;gap:14px;padding:14px 16px 16px;border:1px solid #3a3f6699;border-radius:14px;background:#ffffff06}
+  #settings .sgrp legend,#nminfo .sgrp legend{padding:0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8fe3ff}
+  body.hud #settings .sgrp,body.hud #nminfo .sgrp{border-radius:0;border-color:#3cc8ff55;background:linear-gradient(180deg,#04283a44,#02121c66);position:relative}
+  body.hud #settings .sgrp legend,body.hud #nminfo .sgrp legend{color:#5fe0ff;letter-spacing:.22em}
+  body.particle #settings .sgrp,body.particle #nminfo .sgrp{border-color:#5fb8ff33}
+  body.particle #settings .sgrp legend,body.particle #nminfo .sgrp legend{color:#bfe6ff}
+  body.dust #settings .sgrp,body.dust #nminfo .sgrp{border-color:#6fd6cf33}
+  body.dust #settings .sgrp legend,body.dust #nminfo .sgrp legend{color:#ffd2b8}
+  body.liquid #settings .sgrp,body.liquid #nminfo .sgrp{border-color:#6fe3ff33}
+  body.liquid #settings .sgrp legend,body.liquid #nminfo .sgrp legend{color:#c8f4ff}
 
-  #settings select{padding:9px;font-size:15px;background:#0b0d1a;color:#e8e6f5;border:1px solid #3a3f66;border-radius:8px}
+  #settings select,#nminfo select{padding:9px;font-size:15px;background:#0b0d1a;color:#e8e6f5;border:1px solid #3a3f66;border-radius:8px}
   #s_res button{display:block;width:100%;text-align:left;font-size:13px;padding:8px}
-  /* Landscape tablet: clock and date on the left, sphere on the right */
+  
   @media (min-aspect-ratio:11/10){
     #clock{left:6%;top:5%;width:auto;text-align:left;transform:none;font-size:calc(clamp(48px,7vw,104px) * var(--cs,1))}
     #date{left:6%;top:calc(5% + clamp(48px,7vw,104px) * var(--cs,1));width:auto;margin-top:10px;text-align:left;font-size:clamp(16px,2.2vw,28px)}
     #card{left:6%;bottom:8%;transform:none;width:min(36%,460px)}
-    #hint{left:49%;width:34%;text-align:center}              /* every skin: centred under the orb */
+    #hint{left:49%;width:34%;text-align:center}              
   }
   @media (prefers-reduced-motion:reduce){#card,#card.on{transition:none}}
 
-  /* ---------- Skin themes: the answer card, pages, menu and settings follow the orb ---------- */
-  /* Jarvis: cyan, square corners, corner brackets */
+  
+  
   body.hud #card{border-color:#3cc8ff99;box-shadow:0 0 22px #3cc8ff44,inset 0 0 22px #3cc8ff10}
-  body.hud #settings{border-radius:0;border-color:#3cc8ff99;box-shadow:0 0 22px #3cc8ff44,inset 0 0 22px #3cc8ff10;background:linear-gradient(180deg,#01070dbc,#031a2bbc);color:#9fe8ff}
-  body.hud #settings h2{letter-spacing:.2em;text-transform:uppercase;font-weight:300;color:#5fe0ff}
-  body.hud #settings label{letter-spacing:.05em}
-  body.hud #settings input:not([type=checkbox]):not([type=range]),body.hud #settings textarea,body.hud #settings select{background:#02121c;color:#d4f6ff;border:1px solid #3cc8ff66;border-radius:0}
-  body.hud #settings button{background:#04283a;border:1px solid #3cc8ff88;border-radius:0;color:#bff1ff;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
-  body.hud #settings input[type=range]{accent-color:#3cc8ff}
+  body.hud #settings,body.hud #nminfo{border-radius:0;border-color:#3cc8ff99;box-shadow:0 0 22px #3cc8ff44,inset 0 0 22px #3cc8ff10;background:linear-gradient(180deg,#01070dbc,#031a2bbc);color:#9fe8ff}
+  body.hud #settings h2,body.hud #nminfo h2{letter-spacing:.2em;text-transform:uppercase;font-weight:300;color:#5fe0ff}
+  body.hud #settings label,body.hud #nminfo label{letter-spacing:.05em}
+  body.hud #settings input:not([type=checkbox]):not([type=range]),body.hud #settings textarea,body.hud #settings select,body.hud #nminfo input:not([type=checkbox]):not([type=range]),body.hud #nminfo textarea,body.hud #nminfo select{background:#02121c;color:#d4f6ff;border:1px solid #3cc8ff66;border-radius:0}
+  body.hud #settings button,body.hud #nminfo button{background:#04283a;border:1px solid #3cc8ff88;border-radius:0;color:#bff1ff;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+  body.hud #settings input[type=range],body.hud #nminfo input[type=range]{accent-color:#3cc8ff}
   body.hud #page{border-radius:0;border-color:#3cc8ff99;box-shadow:0 0 22px #3cc8ff44,inset 0 0 22px #3cc8ff10;background:linear-gradient(180deg,#01070dbc,#031a2bbc)}
   body.hud .phead{letter-spacing:.18em;text-transform:uppercase;font-weight:300;color:#5fe0ff;font-size:20px}
   body.hud #pclose,body.hud #pmenu,body.hud #menubtn{border-radius:0;background:#031a26;border-color:#3cc8ff88;color:#bff1ff}
@@ -209,14 +209,14 @@
   body.hud #menulist button{border-radius:0;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
   body.hud #menulist button.cur{background:#07456599;color:#9fe8ff}
   body.hud #toast{border-radius:0;border-color:#3cc8ff;background:#02121cee}
-  /* Particle sphere: near-black with blue */
+  
   body.particle #card{border-color:#5fb8ff77;background:linear-gradient(180deg,#02030aba,#07101eba);box-shadow:0 0 26px #5fb8ff22,inset 0 0 22px #ffffff08}
   body.particle #room{color:#5fb8ff}
-  body.particle #settings{border-color:#5fb8ff77;box-shadow:0 0 26px #5fb8ff22,inset 0 0 22px #ffffff08;background:linear-gradient(180deg,#02030aba,#07101eba)}
-  body.particle #settings h2{color:#bfe6ff}
-  body.particle #settings input:not([type=checkbox]):not([type=range]),body.particle #settings textarea,body.particle #settings select{background:#070b14;color:#e8f4ff;border-color:#5fb8ff44}
-  body.particle #settings button{background:#0e1a2e;border-color:#5fb8ff66;color:#dff2ff}
-  body.particle #settings input[type=range]{accent-color:#5fb8ff}
+  body.particle #settings,body.particle #nminfo{border-color:#5fb8ff77;box-shadow:0 0 26px #5fb8ff22,inset 0 0 22px #ffffff08;background:linear-gradient(180deg,#02030aba,#07101eba)}
+  body.particle #settings h2,body.particle #nminfo h2{color:#bfe6ff}
+  body.particle #settings input:not([type=checkbox]):not([type=range]),body.particle #settings textarea,body.particle #settings select,body.particle #nminfo input:not([type=checkbox]):not([type=range]),body.particle #nminfo textarea,body.particle #nminfo select{background:#070b14;color:#e8f4ff;border-color:#5fb8ff44}
+  body.particle #settings button,body.particle #nminfo button{background:#0e1a2e;border-color:#5fb8ff66;color:#dff2ff}
+  body.particle #settings input[type=range],body.particle #nminfo input[type=range]{accent-color:#5fb8ff}
   body.particle #page{border-color:#5fb8ff77;box-shadow:0 0 26px #5fb8ff22,inset 0 0 22px #ffffff08;background:linear-gradient(180deg,#02030aba,#07101eba)}
   body.particle #pclose,body.particle #pmenu,body.particle #menubtn{background:#0a1220;border-color:#5fb8ff66;color:#dff2ff}
   body.particle .tile{border-color:#5fb8ff33;background:#ffffff08}
@@ -231,11 +231,11 @@
   body.particle #toast{border-color:#5fb8ff;background:#060a12ee}
   body.dust #card{border-color:#6fd6cf77;background:linear-gradient(180deg,#0a0f1aba,#121a2aba);box-shadow:0 0 26px #6fd6cf22,inset 0 0 22px #ffffff08}
   body.dust #room{color:#6fd6cf}
-  body.dust #settings{border-color:#6fd6cf77;box-shadow:0 0 26px #6fd6cf22,inset 0 0 22px #ffffff08;background:linear-gradient(180deg,#0a0f1aba,#121a2aba)}
-  body.dust #settings h2{color:#ffd2b8}
-  body.dust #settings input:not([type=checkbox]):not([type=range]),body.dust #settings textarea,body.dust #settings select{background:#0b1120;color:#f5eee8;border-color:#6fd6cf44}
-  body.dust #settings button{background:#162232;border-color:#6fd6cf66;color:#f2e8e0}
-  body.dust #settings input[type=range]{accent-color:#6fd6cf}
+  body.dust #settings,body.dust #nminfo{border-color:#6fd6cf77;box-shadow:0 0 26px #6fd6cf22,inset 0 0 22px #ffffff08;background:linear-gradient(180deg,#0a0f1aba,#121a2aba)}
+  body.dust #settings h2,body.dust #nminfo h2{color:#ffd2b8}
+  body.dust #settings input:not([type=checkbox]):not([type=range]),body.dust #settings textarea,body.dust #settings select,body.dust #nminfo input:not([type=checkbox]):not([type=range]),body.dust #nminfo textarea,body.dust #nminfo select{background:#0b1120;color:#f5eee8;border-color:#6fd6cf44}
+  body.dust #settings button,body.dust #nminfo button{background:#162232;border-color:#6fd6cf66;color:#f2e8e0}
+  body.dust #settings input[type=range],body.dust #nminfo input[type=range]{accent-color:#6fd6cf}
   body.dust #page{border-color:#6fd6cf77;box-shadow:0 0 26px #6fd6cf22,inset 0 0 22px #ffffff08;background:linear-gradient(180deg,#0a0f1aba,#121a2aba)}
   body.dust #pclose,body.dust #pmenu,body.dust #menubtn{background:#111a28;border-color:#6fd6cf66;color:#f2e8e0}
   body.dust .tile{border-color:#6fd6cf33;background:#ffffff08}
@@ -250,11 +250,11 @@
   body.dust #toast{border-color:#6fd6cf;background:#0b1018ee}
   body.liquid #card{border-color:#6fe3ff77;background:linear-gradient(180deg,#06222fb0,#0a3347b0);box-shadow:0 0 26px #6fe3ff22,inset 0 0 22px #ffffff08}
   body.liquid #room{color:#6fe3ff}
-  body.liquid #settings{border-color:#6fe3ff77;box-shadow:0 0 26px #6fe3ff22,inset 0 0 22px #ffffff08;background:linear-gradient(180deg,#06222fb0,#0a3347b0)}
-  body.liquid #settings h2{color:#c8f4ff}
-  body.liquid #settings input:not([type=checkbox]):not([type=range]),body.liquid #settings textarea,body.liquid #settings select{background:#082a3a;color:#eef0ff;border-color:#6fe3ff44}
-  body.liquid #settings button{background:#0e3a4e;border-color:#6fe3ff66;color:#eef0ff}
-  body.liquid #settings input[type=range]{accent-color:#6fe3ff}
+  body.liquid #settings,body.liquid #nminfo{border-color:#6fe3ff77;box-shadow:0 0 26px #6fe3ff22,inset 0 0 22px #ffffff08;background:linear-gradient(180deg,#06222fb0,#0a3347b0)}
+  body.liquid #settings h2,body.liquid #nminfo h2{color:#c8f4ff}
+  body.liquid #settings input:not([type=checkbox]):not([type=range]),body.liquid #settings textarea,body.liquid #settings select,body.liquid #nminfo input:not([type=checkbox]):not([type=range]),body.liquid #nminfo textarea,body.liquid #nminfo select{background:#082a3a;color:#eef0ff;border-color:#6fe3ff44}
+  body.liquid #settings button,body.liquid #nminfo button{background:#0e3a4e;border-color:#6fe3ff66;color:#eef0ff}
+  body.liquid #settings input[type=range],body.liquid #nminfo input[type=range]{accent-color:#6fe3ff}
   body.liquid #page{border-color:#6fe3ff77;box-shadow:0 0 26px #6fe3ff22,inset 0 0 22px #ffffff08;background:linear-gradient(180deg,#06222fb0,#0a3347b0)}
   body.liquid #pclose,body.liquid #pmenu,body.liquid #menubtn{background:#0b3043;border-color:#6fe3ff66;color:#eef0ff}
   body.liquid .tile{border-color:#6fe3ff33;background:#ffffff08}
@@ -267,14 +267,14 @@
   body.liquid #menulist{border-color:#6fe3ff77;background:linear-gradient(180deg,#06222fb0,#0a3347b0);box-shadow:0 0 26px #6fe3ff22,inset 0 0 22px #ffffff08}
   body.liquid #menulist button.cur{background:#6fe3ff22;color:#c8f4ff}
   body.liquid #toast{border-color:#6fe3ff;background:#06222fee}
-  /* one menu button for every screen: same place, colour and shape; it floats above the pages and settings */
-  /* the menu button sits the same distance in from the top and the right of the page and settings boxes, solid so the colour never changes over them */
+  
+  
   #menubtn{z-index:21 !important;opacity:1 !important;top:calc(28px + env(safe-area-inset-top,0px)) !important;right:28px !important}
   #menulist{top:calc(78px + env(safe-area-inset-top,0px)) !important;right:28px !important}
-  #page,#settings{padding-top:22px !important}
-  .phead,#settings .shead{padding-right:74px}
+  #page,#settings,#nminfo{padding-top:22px !important}
+  .phead,#settings .shead,#nminfo .shead{padding-right:74px}
 
-  /* ---------- Terminal skin (shares the Jarvis layout) ---------- */
+  
   html.term,body.term{background:#161616;color:#e4e4e4;font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
   body.term #clock{font-weight:300;letter-spacing:-.02em;text-shadow:none;color:#e4e4e4}
   body.term #clock::after{content:"";display:inline-block;width:.5em;height:.8em;margin-left:.12em;vertical-align:-.04em;background:#bdbdbd;animation:tblink 1.1s steps(1) infinite}
@@ -300,15 +300,15 @@
   body.term #q::before{content:"> ";color:#4f4f4f}
   body.term #a{font-size:clamp(15px,3.6vw,20px);line-height:1.5}
   body.term #a::after{content:"";display:inline-block;width:.55em;height:1em;margin-left:3px;vertical-align:-.15em;background:#9a9a9a;animation:tblink 1.1s steps(1) infinite}
-  body.term #page,body.term #settings{border-color:#2e2e2e;box-shadow:none;background:#161616d0;color:#e4e4e4}
-  body.term #settings h2,body.term .phead{letter-spacing:0;text-transform:none;font-weight:400;color:#e4e4e4}
-  body.term .phead::before,body.term #settings h2::before{content:"~/ ";color:#6ea8ff}
-  body.term #settings label{letter-spacing:0}
-  body.term #settings .sgrp{border-color:#2e2e2e;background:#1c1c1c99}
-  body.term #settings .sgrp legend{color:#6ea8ff;letter-spacing:.1em}
-  body.term #settings input:not([type=checkbox]):not([type=range]),body.term #settings textarea,body.term #settings select{background:#111;color:#e4e4e4;border:1px solid #3a3a3a}
-  body.term #settings button{background:#1d1d1d;border:1px solid #3a3a3a;color:#e4e4e4;letter-spacing:0;text-transform:none}
-  body.term #settings input[type=range],body.term .tile input[type=range]{accent-color:#6ea8ff}
+  body.term #page,body.term #settings,body.term #nminfo{border-color:#2e2e2e;box-shadow:none;background:#161616d0;color:#e4e4e4}
+  body.term #settings h2,body.term .phead,body.term #nminfo h2{letter-spacing:0;text-transform:none;font-weight:400;color:#e4e4e4}
+  body.term .phead::before,body.term #settings h2::before,body.term #nminfo h2::before{content:"~/ ";color:#6ea8ff}
+  body.term #settings label,body.term #nminfo label{letter-spacing:0}
+  body.term #settings .sgrp,body.term #nminfo .sgrp{border-color:#2e2e2e;background:#1c1c1c99}
+  body.term #settings .sgrp legend,body.term #nminfo .sgrp legend{color:#6ea8ff;letter-spacing:.1em}
+  body.term #settings input:not([type=checkbox]):not([type=range]),body.term #settings textarea,body.term #settings select,body.term #nminfo input:not([type=checkbox]):not([type=range]),body.term #nminfo textarea,body.term #nminfo select{background:#111;color:#e4e4e4;border:1px solid #3a3a3a}
+  body.term #settings button,body.term #nminfo button{background:#1d1d1d;border:1px solid #3a3a3a;color:#e4e4e4;letter-spacing:0;text-transform:none}
+  body.term #settings input[type=range],body.term .tile input[type=range],body.term #nminfo input[type=range]{accent-color:#6ea8ff}
   body.term #pclose,body.term #pmenu,body.term #menubtn{background:#1d1d1d;border-color:#3a3a3a;color:#e4e4e4}
   body.term .tile{border:1px solid #2e2e2e;background:#1c1c1cd9}
   body.term .tile::before{content:"";left:-1px;top:-1px;bottom:-1px;width:2px;height:auto;border:0;background:#3a3a3a}
@@ -326,7 +326,7 @@
   body.term #menulist button.cur{background:#2a2a2a;color:#fff}
   body.term #menulist .msep{background:#3a3a3a}
   body.term button,body.term input,body.term select,body.term textarea{font-family:inherit}
-  @media (max-aspect-ratio:11/10){                                       /* phone: entries two to a row, compact */
+  @media (max-aspect-ratio:11/10){                                       
     body.term .hsec{overflow:hidden}
     body.term #hrowl{display:grid;grid-template-columns:1fr 1fr;gap:6px}
     body.term .hr{padding:7px 8px 7px 10px}
@@ -335,14 +335,14 @@
   }
   body.term #toast{border-color:#2e2e2e;background:#1c1c1cee;color:#e4e4e4}
 
-  @media (max-aspect-ratio:11/10){                                 /* phone: telemetry two to a row (LCARS keeps one: its sidebar leaves too little room) */
+  @media (max-aspect-ratio:11/10){                                 
     body:not(.term):not(.thread):not(.lcars) #hrowl{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:0}
     body:not(.term):not(.thread):not(.lcars) #hrowl > .hr:nth-child(2){border-top:0}
     body:not(.term):not(.thread):not(.lcars) #hrowl > .hr{min-width:0;gap:7px}
-    body:not(.term):not(.thread):not(.lcars) #hrowl > .hr .t{display:none}              /* no room for the times two to a row */
+    body:not(.term):not(.thread):not(.lcars) #hrowl > .hr .t{display:none}              
     body:not(.term):not(.thread):not(.lcars) #hrowl > .hr .x{font-size:13.5px}
   }
-  /* when the panel is too short for every line: tighter rows (d1), then two to a row without times (d2) */
+  
   #hud.d1 #hrowl{gap:3px !important;row-gap:3px !important}
   #hud.d1 #hrowl > .hr{padding-top:2px !important;padding-bottom:2px !important;min-height:0 !important}
   #hud.d1 .hh{margin-bottom:3px !important}
@@ -353,9 +353,9 @@
   #hud.d2 #hrowl > .hr .t{display:none !important}
   #hud.d2 #hrowl > .hr:nth-child(2){border-top:0}
   body.lcars #hud.d2 .hr .xv{font-size:14px !important}body.lcars #hud.d2 .hr .xk{font-size:11px !important}
-  body.notele #hud{display:none !important}                       /* telemetry switched off in settings */
-  /* ---------- Telemetry panel on Constellation, Particle, Dust, Liquid and HAL ---------- */
-  @media (max-aspect-ratio:11/10){                                 /* phone: under the orb, like Jarvis */
+  body.notele #hud{display:none !important}                       
+  
+  @media (max-aspect-ratio:11/10){                                 
     body.tele #hud{display:flex;position:fixed;z-index:3;flex-direction:column;justify-content:flex-start;pointer-events:none;left:6%;right:6%;top:62%;bottom:calc(7% + env(safe-area-inset-bottom,0px));font-size:13px}
     body.tele .hsec{position:relative;padding:8px 12px;border:1px solid #7f9cff55;border-radius:16px;background:linear-gradient(180deg,#06152e99,#0a2d5799);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);min-height:0;overflow:hidden}
     body.tele .hh{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.2em;color:#8fe3ff;margin-bottom:4px}
@@ -404,7 +404,7 @@
     body.tele.liquid .hr .p{background:#6fe3ff;box-shadow:0 0 6px #6fe3ff}body.tele.liquid .hr:nth-child(even) .p{background:#ffe98c;box-shadow:0 0 6px #ffe98c}
     body.tele.liquid .hr .x{color:#eef0ff}body.tele.liquid .hr .xk{color:#b5d8e6}body.tele.liquid .hr .t{color:#9fc4d4}
   }
-  /* ---------- Thread skin (shares the Jarvis layout): black, thin panels, orange accent ---------- */
+  
   html.thread,body.thread{background:#050505;color:#ececec;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
   body.thread #clock{font-family:Inter,"Segoe UI",system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;text-shadow:none;color:#ececec}
   body.thread #date{letter-spacing:.04em;text-transform:none;opacity:1;color:#8a8a8a}
@@ -434,15 +434,15 @@
   body.thread #q::before{content:"◆ ";color:#ff6b2c}
   body.thread #a{font-size:clamp(15px,3.6vw,19px);line-height:1.55}
   body.thread #a::before{content:"• ";color:#ececec}
-  body.thread #page,body.thread #settings{border-color:#232323;box-shadow:none;background:#050505d0;color:#ececec}
-  body.thread #settings h2,body.thread .phead{font-family:Inter,sans-serif;letter-spacing:0;text-transform:none;font-weight:600;color:#ececec}
-  body.thread .phead::before,body.thread #settings h2::before{content:"✱ ";color:#ff6b2c}
-  body.thread #settings .sgrp{border-color:#232323;background:#0b0b0b99}
-  body.thread #settings .sgrp legend{color:#ff6b2c;letter-spacing:.12em}
-  body.thread #settings label{letter-spacing:0}
-  body.thread #settings input:not([type=checkbox]):not([type=range]),body.thread #settings textarea,body.thread #settings select{background:#0b0b0b;color:#ececec;border:1px solid #333}
-  body.thread #settings button{background:#0d0d0d;border:1px solid #333;color:#ececec;letter-spacing:0;text-transform:none}
-  body.thread #settings input[type=range],body.thread .tile input[type=range]{accent-color:#ff6b2c}
+  body.thread #page,body.thread #settings,body.thread #nminfo{border-color:#232323;box-shadow:none;background:#050505d0;color:#ececec}
+  body.thread #settings h2,body.thread .phead,body.thread #nminfo h2{font-family:Inter,sans-serif;letter-spacing:0;text-transform:none;font-weight:600;color:#ececec}
+  body.thread .phead::before,body.thread #settings h2::before,body.thread #nminfo h2::before{content:"✱ ";color:#ff6b2c}
+  body.thread #settings .sgrp,body.thread #nminfo .sgrp{border-color:#232323;background:#0b0b0b99}
+  body.thread #settings .sgrp legend,body.thread #nminfo .sgrp legend{color:#ff6b2c;letter-spacing:.12em}
+  body.thread #settings label,body.thread #nminfo label{letter-spacing:0}
+  body.thread #settings input:not([type=checkbox]):not([type=range]),body.thread #settings textarea,body.thread #settings select,body.thread #nminfo input:not([type=checkbox]):not([type=range]),body.thread #nminfo textarea,body.thread #nminfo select{background:#0b0b0b;color:#ececec;border:1px solid #333}
+  body.thread #settings button,body.thread #nminfo button{background:#0d0d0d;border:1px solid #333;color:#ececec;letter-spacing:0;text-transform:none}
+  body.thread #settings input[type=range],body.thread .tile input[type=range],body.thread #nminfo input[type=range]{accent-color:#ff6b2c}
   body.thread #pclose,body.thread #pmenu,body.thread #menubtn{background:#0b0b0b;border-color:#333;color:#ececec}
   body.thread .tile{border:1px solid #232323;background:#0b0b0bd9}
   body.thread .tile::before,body.thread .tile::after{display:none}
@@ -464,15 +464,15 @@
     body.thread .hr .t{display:none}
   }
 
-  /* ---------- HAL skin: black and red, like the HAL display ---------- */
+  
   html.halsk,body.halsk{background:#020102;color:#f0dcd6}
   body.halsk #room{color:#ff6a4a}
   body.halsk #card{border-color:#b32a1c;background:#140404b8;box-shadow:0 0 24px #ff301c33;--cc:#ff4a2a}
-  body.halsk #page,body.halsk #settings{border-color:#b32a1c;box-shadow:0 0 24px #ff301c33;background:#140404b8;color:#f0dcd6}
-  body.halsk #settings .sgrp{border-color:#6a2a2499;background:#ff3b2a08}body.halsk #settings .sgrp legend{color:#ff6a4a}
-  body.halsk #settings input:not([type=checkbox]):not([type=range]),body.halsk #settings textarea,body.halsk #settings select{background:#0c0303;color:#f0dcd6;border-color:#6a2a24}
-  body.halsk #settings button,body.halsk .tile .ctl button{background:#1d0707;border-color:#6a2a24;color:#f0dcd6}
-  body.halsk #settings input,body.halsk .tile input[type=range]{accent-color:#d23a26}
+  body.halsk #page,body.halsk #settings,body.halsk #nminfo{border-color:#b32a1c;box-shadow:0 0 24px #ff301c33;background:#140404b8;color:#f0dcd6}
+  body.halsk #settings .sgrp,body.halsk #nminfo .sgrp{border-color:#6a2a2499;background:#ff3b2a08}body.halsk #settings .sgrp legend,body.halsk #nminfo .sgrp legend{color:#ff6a4a}
+  body.halsk #settings input:not([type=checkbox]):not([type=range]),body.halsk #settings textarea,body.halsk #settings select,body.halsk #nminfo input:not([type=checkbox]):not([type=range]),body.halsk #nminfo textarea,body.halsk #nminfo select{background:#0c0303;color:#f0dcd6;border-color:#6a2a24}
+  body.halsk #settings button,body.halsk .tile .ctl button,body.halsk #nminfo button{background:#1d0707;border-color:#6a2a24;color:#f0dcd6}
+  body.halsk #settings input,body.halsk .tile input[type=range],body.halsk #nminfo input{accent-color:#d23a26}
   body.halsk #menubtn,body.halsk #pmenu{background:#12080a;border-color:#6a2a24;color:#f0dcd6}
   body.halsk #menulist{border-color:#b32a1c;background:#140404b8;box-shadow:0 0 24px #ff301c33}
   body.halsk #menulist button.cur{background:#3a0d0b;color:#ff8a6a}
@@ -488,7 +488,7 @@
   @media (min-aspect-ratio:11/10){
   }
 
-  /* ---------- LCARS skin: black, pastel blocks, rounded elbows, tall condensed type ---------- */
+  
   #lcf{display:none}
   html.lcars,body.lcars{background:#000;color:#ffcc99;font-family:Antonio,"Arial Narrow","Roboto Condensed",sans-serif}
   body.lcars #lcf{display:block;position:fixed;inset:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));pointer-events:none;z-index:1}
@@ -537,14 +537,14 @@
   body.lcars #room{color:#9999ff;letter-spacing:.12em;margin-left:150px}
   body.lcars #q{font-style:normal;color:#cc99cc;opacity:1}
   body.lcars #a{color:#ffcc99}
-  body.lcars #page,body.lcars #settings{border:0;border-left:26px solid #ff9900;border-radius:26px 0 0 26px;box-shadow:none;background:#000e;color:#ffcc99}
-  body.lcars .phead,body.lcars #settings h2{color:#ff9900;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
-  body.lcars #settings .sgrp{border:0;border-left:10px solid #cc99cc;border-radius:10px 0 0 10px;background:#0a0a0a}
-  body.lcars #settings .sgrp legend{color:#cc99cc;letter-spacing:.14em}
-  body.lcars #settings label{color:#ffcc99}
-  body.lcars #settings input:not([type=checkbox]):not([type=range]),body.lcars #settings textarea,body.lcars #settings select{background:#111;color:#ffcc99;border:1px solid #cc99cc66;border-radius:6px}
-  body.lcars #settings button{background:#9999ff;border:0;border-radius:16px;color:#000;font-weight:600;text-transform:uppercase}
-  body.lcars #settings input,body.lcars .tile input[type=range]{accent-color:#ff9900}
+  body.lcars #page,body.lcars #settings,body.lcars #nminfo{border:0;border-left:26px solid #ff9900;border-radius:26px 0 0 26px;box-shadow:none;background:#000e;color:#ffcc99}
+  body.lcars .phead,body.lcars #settings h2,body.lcars #nminfo h2{color:#ff9900;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  body.lcars #settings .sgrp,body.lcars #nminfo .sgrp{border:0;border-left:10px solid #cc99cc;border-radius:10px 0 0 10px;background:#0a0a0a}
+  body.lcars #settings .sgrp legend,body.lcars #nminfo .sgrp legend{color:#cc99cc;letter-spacing:.14em}
+  body.lcars #settings label,body.lcars #nminfo label{color:#ffcc99}
+  body.lcars #settings input:not([type=checkbox]):not([type=range]),body.lcars #settings textarea,body.lcars #settings select,body.lcars #nminfo input:not([type=checkbox]):not([type=range]),body.lcars #nminfo textarea,body.lcars #nminfo select{background:#111;color:#ffcc99;border:1px solid #cc99cc66;border-radius:6px}
+  body.lcars #settings button,body.lcars #nminfo button{background:#9999ff;border:0;border-radius:16px;color:#000;font-weight:600;text-transform:uppercase}
+  body.lcars #settings input,body.lcars .tile input[type=range],body.lcars #nminfo input{accent-color:#ff9900}
   body.lcars #menulist{border:0;border-left:14px solid #ff9900;border-radius:16px 0 0 16px;background:#000e;box-shadow:none}
   body.lcars #menulist button{color:#000;background:#cc99cc;border-radius:0 16px 16px 0;margin:2px 0;text-transform:uppercase;font-weight:600}
   body.lcars #menulist button.cur{background:#ff9900}body.lcars #menulist .msep{background:transparent;height:6px}
@@ -583,7 +583,7 @@
     body.lcars #hint{left:84px;right:14px;width:auto;bottom:66px}
   }
 
-  /* ---------- Grid skin (shares the Jarvis layout): black, glowing cyan neon edges, orange accents ---------- */
+  
   html.grid,body.grid{background:#010307;color:#d9fbff;font-family:Rajdhani,"Segoe UI",sans-serif}
   body.grid #clock{font-family:Orbitron,"Segoe UI",sans-serif;font-weight:400;letter-spacing:.06em;color:#9ffbff;text-shadow:0 0 8px #3ef2ff,0 0 24px #3ef2ff88}
   body.grid #date{letter-spacing:.32em;text-transform:uppercase;opacity:1;color:#3ef2ff}
@@ -602,13 +602,13 @@
   body.grid #card{border:1.5px solid #3ef2ff;border-radius:10px;background:#01080ccc;box-shadow:0 0 6px #3ef2ff,0 0 18px #3ef2ff55,inset 0 0 14px #3ef2ff22;--cc:#3ef2ff}
   body.grid #room{font-family:Orbitron,sans-serif;color:#3ef2ff;letter-spacing:.3em}
   body.grid #q{color:#8fd7df;font-style:normal}body.grid #a{color:#fff;font-weight:600}
-  body.grid #page,body.grid #settings{border:1.5px solid #3ef2ff;border-radius:12px;background:#010307d8;box-shadow:0 0 8px #3ef2ff,0 0 22px #3ef2ff44;color:#d9fbff}
-  body.grid .phead,body.grid #settings h2{font-family:Orbitron,sans-serif;font-weight:400;letter-spacing:.12em;color:#9ffbff;text-shadow:0 0 8px #3ef2ff88}
-  body.grid #settings .sgrp{border:1px solid #3ef2ff66;border-radius:10px;background:#01080c99}
-  body.grid #settings .sgrp legend{font-family:Orbitron,sans-serif;color:#3ef2ff;letter-spacing:.2em}
-  body.grid #settings input:not([type=checkbox]):not([type=range]),body.grid #settings textarea,body.grid #settings select{background:#000;color:#d9fbff;border:1px solid #3ef2ff66;border-radius:6px}
-  body.grid #settings button{background:#01080c;border:1px solid #3ef2ff;border-radius:8px;color:#9ffbff;box-shadow:0 0 8px #3ef2ff44}
-  body.grid #settings input,body.grid .tile input[type=range]{accent-color:#3ef2ff}
+  body.grid #page,body.grid #settings,body.grid #nminfo{border:1.5px solid #3ef2ff;border-radius:12px;background:#010307d8;box-shadow:0 0 8px #3ef2ff,0 0 22px #3ef2ff44;color:#d9fbff}
+  body.grid .phead,body.grid #settings h2,body.grid #nminfo h2{font-family:Orbitron,sans-serif;font-weight:400;letter-spacing:.12em;color:#9ffbff;text-shadow:0 0 8px #3ef2ff88}
+  body.grid #settings .sgrp,body.grid #nminfo .sgrp{border:1px solid #3ef2ff66;border-radius:10px;background:#01080c99}
+  body.grid #settings .sgrp legend,body.grid #nminfo .sgrp legend{font-family:Orbitron,sans-serif;color:#3ef2ff;letter-spacing:.2em}
+  body.grid #settings input:not([type=checkbox]):not([type=range]),body.grid #settings textarea,body.grid #settings select,body.grid #nminfo input:not([type=checkbox]):not([type=range]),body.grid #nminfo textarea,body.grid #nminfo select{background:#000;color:#d9fbff;border:1px solid #3ef2ff66;border-radius:6px}
+  body.grid #settings button,body.grid #nminfo button{background:#01080c;border:1px solid #3ef2ff;border-radius:8px;color:#9ffbff;box-shadow:0 0 8px #3ef2ff44}
+  body.grid #settings input,body.grid .tile input[type=range],body.grid #nminfo input{accent-color:#3ef2ff}
   body.grid #menubtn,body.grid #pmenu{background:#01080c;border:1.5px solid #3ef2ff;border-radius:10px;color:#9ffbff;box-shadow:0 0 10px #3ef2ff66}
   body.grid #menulist{border:1.5px solid #3ef2ff;border-radius:12px;background:#010307e0;box-shadow:0 0 18px #3ef2ff55}
   body.grid #menulist button{color:#d9fbff;letter-spacing:.06em}body.grid #menulist button.cur{background:#3ef2ff22;color:#fff}
@@ -622,42 +622,55 @@
   body.grid #toast{border:1.5px solid #3ef2ff;border-radius:10px;background:#01080cee;color:#d9fbff}
   body.grid button,body.grid input,body.grid select,body.grid textarea{font-family:inherit}
 
-  /* ---------- settings: tabs, short help with a ?, a fixed Save bar ---------- */
-  #settings .stabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:-4px 0 4px}   /* five equal-width tabs */
-  @media (max-width:560px){#settings .stabs{grid-template-columns:repeat(3,1fr)}#settings .stabs button{font-size:14px !important}}   /* phone: two rows of equal tabs */
-  #settings .stabs button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:8px !important;padding-right:8px !important}
-  #settings .stabs button{padding:8px 14px;border-radius:999px;font-size:15px;opacity:.7}
-  #settings .stabs button.on{opacity:1;border-color:currentColor}
-  #settings .spane{display:none}
-  #settings .spane.on{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
-  #settings details.hlp{display:inline-block;margin-left:4px;vertical-align:middle}
-  #settings details.hlp summary{list-style:none;cursor:pointer;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;opacity:.55;font-size:12px;line-height:18px;text-align:center}
-  #settings details.hlp summary::-webkit-details-marker{display:none}
-  #settings details.hlp[open] summary{opacity:1}
-  #settings details.hlp > div{margin:6px 0 4px;font-size:13px;line-height:1.45;opacity:.8;font-weight:400}
-  #settings div.panel{min-height:100%}
-  #settings .sbar{margin-top:auto !important}
-  #settings .spane[data-tab="orb"] textarea{min-height:240px}
-  #settings label:has(> details.hlp),#settings .pgl label{position:relative}
-  #settings label > details.hlp{position:absolute;right:0;top:-2px;margin:0;z-index:3}
-  #settings label > details.hlp > div{position:absolute;right:0;top:26px;width:min(78vw,340px);padding:10px 12px;border-radius:10px;background:#0b1426f2;color:#e8ecff;border:1px solid #ffffff30;box-shadow:0 8px 24px #0008;opacity:1}
-  #settings .sbar{position:sticky;bottom:-18px;margin:4px -18px -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;background:inherit;border-top:1px solid #ffffff1f;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:2}
-  #settings .sbar .sp{flex:1}
-  #settings .sbar .ver{margin:0}
-  #settings .pgs{display:grid;grid-template-columns:1fr;gap:14px}
+  
+  #settings .stabs,#nminfo .stabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:-4px 0 4px}   
+  @media (max-width:560px){#settings .stabs,#nminfo .stabs{grid-template-columns:repeat(3,1fr)}#settings .stabs button,#nminfo .stabs button{font-size:14px !important}}   
+  #settings .stabs button,#nminfo .stabs button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:8px !important;padding-right:8px !important}
+  #settings .stabs button,#nminfo .stabs button{padding:8px 14px;border-radius:999px;font-size:15px;opacity:.7}
+  #settings .stabs button.on,#nminfo .stabs button.on{opacity:1;border-color:currentColor}
+  #settings .spane,#nminfo .spane{display:none}
+  #settings .spane.on,#nminfo .spane.on{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+  #settings details.hlp,#nminfo details.hlp{display:inline-block;margin-left:4px;vertical-align:middle}
+  #settings details.hlp summary,#nminfo details.hlp summary{list-style:none;cursor:pointer;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;opacity:.55;font-size:12px;line-height:18px;text-align:center}
+  #settings details.hlp summary::-webkit-details-marker,#nminfo details.hlp summary::-webkit-details-marker{display:none}
+  #settings details.hlp[open] summary,#nminfo details.hlp[open] summary{opacity:1}
+  #settings details.hlp > div,#nminfo details.hlp > div{margin:6px 0 4px;font-size:13px;line-height:1.45;opacity:.8;font-weight:400}
+  #settings div.panel,#nminfo div.panel{min-height:100%}
+  #settings .sbar,#nminfo .sbar{margin-top:auto !important}
+  #settings .spane[data-tab="orb"] textarea,#nminfo .spane[data-tab="orb"] textarea{min-height:240px}
+  #settings label:has(> details.hlp),#settings .pgl label,#nminfo label:has(> details.hlp),#nminfo .pgl label{position:relative}
+  #settings label > details.hlp,#nminfo label > details.hlp{position:absolute;right:0;top:-2px;margin:0;z-index:3}
+  #settings label > details.hlp > div,#nminfo label > details.hlp > div{position:absolute;right:0;top:26px;width:min(78vw,340px);padding:10px 12px;border-radius:10px;background:#0b1426f2;color:#e8ecff;border:1px solid #ffffff30;box-shadow:0 8px 24px #0008;opacity:1}
+  #settings .sbar,#nminfo .sbar{position:sticky;bottom:-18px;margin:4px -18px -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;background:inherit;border-top:1px solid #ffffff1f;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:2}
+  #settings .sbar .sp,#nminfo .sbar .sp{flex:1}
+  #settings .sbar .ver,#nminfo .sbar .ver{margin:0}
+  #settings .pgs,#nminfo .pgs{display:grid;grid-template-columns:1fr;gap:14px}
   @media (min-aspect-ratio:11/10){
-    #settings .spane[data-tab="pages"].on{grid-template-columns:1fr}
-    #settings .pgs{grid-template-columns:minmax(280px,1fr) 1.6fr;align-items:start}
-    #settings .pgs > legend{grid-column:1/-1}
-    #settings #s_ents{min-height:340px}
+    #settings .spane[data-tab="pages"].on,#nminfo .spane[data-tab="pages"].on{grid-template-columns:1fr}
+    #settings .pgs,#nminfo .pgs{grid-template-columns:minmax(280px,1fr) 1.6fr;align-items:start}
+    #settings .pgs > legend,#nminfo .pgs > legend{grid-column:1/-1}
+    #settings #s_ents,#nminfo #s_ents{min-height:340px}
   }
-  #settings .pgl{display:flex;flex-direction:column;gap:12px;min-width:0}
+  #settings .pgl,#nminfo .pgl{display:flex;flex-direction:column;gap:12px;min-width:0}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Orbitron:wght@400;600&family=Rajdhani:wght@500;600&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  #nmc{touch-action:none;cursor:grab}#nmc[hidden]{display:none}
+  #menulist{max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px - env(safe-area-inset-top,0px));overflow-y:auto}#menulist>*{flex:none}
+  #nminfo select{width:100%;box-sizing:border-box;padding:9px;font-size:15px;background:#0b0d1a;color:#e8e6f5;border:1px solid #3a3f66;border-radius:8px}
+  #nminfo .shead{padding-right:74px}
+  #nminfo .panel>.sgrp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 18px}
+  #nminfo :is(#ilink,#ierr,#iattrs),#nminfo label:has(#i_notes){grid-column:1/-1}
+  #nminfo #ierr:empty{display:none}#nminfo #ierr{color:#ff8a7a;opacity:1}
+  #iattrs{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:13px}#iattrs dd{margin:0;overflow-wrap:anywhere}#iattrs dt{opacity:.65}
+  #settings .stabs{grid-template-columns:repeat(6,1fr)}
+  @media (max-width:560px){#settings .stabs{grid-template-columns:repeat(3,1fr)}}
+</style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <canvas id="fxc"></canvas>
+<canvas id="nmc" aria-label="3D network map" hidden></canvas>
 <div id="clock"></div><div id="date"></div>
 <div id="card"><div id="room"></div><div id="q"></div><div id="cbody"><div id="cimg"></div><div id="a"></div></div></div>
 <div id="dbg">connecting</div>
@@ -668,11 +681,27 @@
 <button id="menubtn" aria-label="Pages"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <div id="menu" hidden><div id="menulist"></div></div>
 <div id="page" hidden><div class="phead"><span id="ptitle"></span><span id="pmode"></span></div><div id="pgrid"></div></div>
+<div id="nminfo" hidden><div class="panel">
+  <div class="shead"><h2 id="ititle"></h2></div>
+  <fieldset class="sgrp"><legend>Details</legend>
+    <label>Name<input id="i_name" autocomplete="off"></label>
+    <label>Type<select id="i_type"></select></label>
+    <label>Or add a new type<input id="i_newtype" autocomplete="off" maxlength="30" placeholder="e.g. Printer"></label>
+    <label>Connected to<select id="i_parent"></select></label>
+    <label>Connection<select id="i_wifi"><option value="">Wired</option><option value="1">Wi-Fi</option></select></label>
+    <label>IP address<input id="i_ip" inputmode="decimal"></label>
+    <label>MAC address<input id="i_mac"></label>
+    <label>Location<input id="i_place"></label>
+    <label>Notes<textarea id="i_notes" rows="3"></textarea></label>
+    <small id="ilink"></small><dl id="iattrs"></dl><small id="ierr"></small>
+  </fieldset>
+  <div class="sbar"><button type="button" id="nmsave">Save</button><button type="button" id="nmclose">Close</button><span class="sp"></span><button type="button" id="nmmic">Talk</button><button type="button" id="nmdel">Delete</button></div>
+</div></div>
 <div id="camview" hidden><img id="camimg" alt=""></div>
 <div id="settings" hidden><div class="panel">
   <div class="shead"><h2>Orb settings</h2></div>
   <nav class="stabs" role="tablist">
-    <button type="button" data-tab="look">Look</button><button type="button" data-tab="voice">Voice</button><button type="button" data-tab="orb">Labels</button><button type="button" data-tab="pages">Pages</button><button type="button" data-tab="adv">Advanced</button>
+    <button type="button" data-tab="look">Look</button><button type="button" data-tab="voice">Voice</button><button type="button" data-tab="orb">Labels</button><button type="button" data-tab="pages">Pages</button><button type="button" data-tab="net">Network</button><button type="button" data-tab="adv">Advanced</button>
   </nav>
   <div class="spane" data-tab="look">
   <fieldset class="sgrp"><legend>Skin</legend>
@@ -718,6 +747,24 @@
     <label class="pgr">Entries <small>entity | text | options, one per line</small><textarea id="s_ents" rows="14" autocapitalize="off" spellcheck="false"></textarea></label>
   </fieldset>
   </div>
+  <div class="spane" data-tab="net">
+  <fieldset class="sgrp"><legend>Devices</legend>
+    <label>Device list entity <small>its attributes are used for automatic setup and status</small><input id="nm_source" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+    <div class="row"><button type="button" id="nm_auto">Auto setup</button><button type="button" id="nm_relayout">Reset layout</button><button type="button" id="nm_clear">Clear map</button></div>
+  </fieldset>
+  <fieldset class="sgrp"><legend>Node labels</legend>
+    <label class="chk"><input type="checkbox" id="nm_l_name"> Name</label>
+    <label class="chk"><input type="checkbox" id="nm_l_ip"> IP address</label>
+    <label class="chk"><input type="checkbox" id="nm_l_mac"> MAC address</label>
+    <label class="chk"><input type="checkbox" id="nm_l_place"> Location</label>
+    <label class="chk"><input type="checkbox" id="nm_l_status"> Online or offline</label>
+  </fieldset>
+  <fieldset class="sgrp"><legend>Map size and motion</legend>
+    <label>Node spacing <input type="range" id="nm_space" min="70" max="200" step="5"></label>
+    <label>Sphere size <input type="range" id="nm_size" min="60" max="160" step="10"></label>
+    <label>Movement <small>0 = still</small><input type="range" id="nm_motion" min="0" max="150" step="10"></label>
+  </fieldset>
+  </div>
   <div class="spane" data-tab="adv">
   <fieldset class="sgrp"><legend>Page behaviour</legend>
     <label>Close pages after (seconds) <input id="s_pgsec" type="number" min="10" max="600"></label>
@@ -731,7 +778,7 @@
   </fieldset>
   </div>
   <div class="sbar"><button id="s_save">Save</button><button id="s_close">Close</button><span class="sp"></span>
-  <small class="ver">Orb version 1.88</small></div>
+  <small class="ver">Orb version 1.92</small></div>
 </div></div>
 <div id="toast"></div>
 <div id="hint">TAP THE ORB TO TALK</div>
@@ -2082,6 +2129,7 @@ function update(s) {
   if (curPage && (pageList.includes(s.entity_id) || pageDeps.has(s.entity_id))) renderPage();
   if (s.entity_id === CFG.pageEntity) { if (pageReady && s.state !== lastPageCmd) pageCommand(s.state); lastPageCmd = s.state; }   // voice command via helper
   if (s.entity_id === CFG.satellite) { friendly = s.attributes.friendly_name || ""; setMode(s.state); }
+  NET.sync(s.entity_id);
   refreshLabels();
 }
 
@@ -2117,12 +2165,526 @@ function connect() {
       askToken("Token rejected. Check it and try again.");                       // stay on the token screen until a working one is entered
     } else if (d.type === "result" && cbs[d.id]) { cbs[d.id](d); delete cbs[d.id]; }
     else if (d.type === "result" && d.id === runId && !d.success && !cancelled) fail(d.error && d.error.message);
-    else if (d.type === "event") { if (d.id === runId) onPipeline(d.event); else update(d.event.data.new_state); }
+    else if (d.type === "event") { if (d.id === runId) onPipeline(d.event); else if (d.event.data) update(d.event.data.new_state); }
   };
   ws.onclose = () => { $("dbg").textContent = "reconnecting"; setTimeout(connect, 3000); };
 }
 
+/* ================= Network map page ================= */
+const NET=(()=>{
+const CK='netmap.cfg';
+let cfg={size:100,motion:50,space:140};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem(CK)))}catch(e){}
+cfg.labels={name:true,ip:false,mac:false,place:false,status:false,...cfg.labels};
+const KEY='netmap.v1';
+let nodes=[];
+try{nodes=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(nodes))}catch(e){}};
+const COL={router:200,switch:180,ap:170,device:210,wifi:250}; // hues
+
+/* ---------- layout: fan children out around their parent ---------- */
+function layout(){
+  const kids=id=>nodes.filter(n=>n.parent===id);
+  function place(n,pos,dir,depth){
+    if(n.pos)pos=n.pos;
+    n.p=pos;
+    const k=kids(n.id), m=k.length;
+    k.forEach((ch,i)=>{
+      // spread evenly over a sphere (golden angle)
+      const y=m===1?0:1-2*(i+.5)/m, r=Math.sqrt(1-y*y), t=i*2.39996;
+      let v=[Math.cos(t)*r,y,Math.sin(t)*r];
+      if(depth>0){v=v.map((x,j)=>x+dir[j]*1.3)}
+      const l=Math.hypot(...v)||1; v=v.map(x=>x/l);
+      const d=((depth?120:170)+Math.min(m,20)*6)*(m>8?[1,1.45,1.9][i%3]:1);
+      place(ch,pos.map((x,j)=>x+v[j]*d),v,depth+1);
+    });
+  }
+  nodes.filter(n=>n.parent===null).forEach(n=>place(n,[0,0,0],[0,0,0],0));
+}
+
+const SANS='"Roboto","Segoe UI",system-ui,sans-serif',MONO='"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace';
+// name, background, text, accent, panel, border, font, corner, node style, hue, saturation
+const THEMES={
+  sphere:['Constellation sphere','#020712','#e8e6f5','#7f9cff','#06152ee6','#7f9cff88',SANS,20,'glow',200,60],
+  hud:['Jarvis','#01070d','#9fe8ff','#5fe0ff','#031a2be6','#3cc8ff55','Bahnschrift,"DIN Alternate",Eurostile,"Segoe UI",sans-serif',0,'ring',192,100],
+  particle:['Particle sphere','#02030a','#e8f4ff','#5fb8ff','#07101ee6','#5fb8ff77',SANS,20,'dots',208,100],
+  dust:['Dust','#0a0f1a','#f5eee8','#6fd6cf','#121a2ae6','#6fd6cf77',SANS,20,'dots',22,90],
+  liquid:['Liquid','#04131c','#eef0ff','#6fe3ff','#0a3347e6','#6fe3ff77',SANS,26,'drop',192,100],
+  term:['Terminal','#161616','#e4e4e4','#e4e4e4','#1c1c1c','#2e2e2e',MONO,4,'square',0,0],
+  thread:['Thread','#050505','#ececec','#ff6b2c','#0b0b0b','#232323',MONO,2,'flat',19,100],
+  halsk:['HAL','#020102','#f0dcd6','#ff4a2a','#140404','#b32a1c',SANS,16,'eye',8,100],
+  lcars:['LCARS','#000000','#ffcc99','#ff9900','#000000','#ff9900','Antonio,"Arial Narrow",sans-serif',20,'pill',36,100],
+  grid:['Grid','#010307','#d9fbff','#3ef2ff','#01080c','#3ef2ff','Rajdhani,"Segoe UI",sans-serif',10,'grid',185,100]
+};
+const cv=$('nmc'),g=cv.getContext('2d');
+let yaw=.6,pitch=.35,zoom=1,last=0,t=0,hits=new Map();
+const blue=(a,l=82,h=T.hue)=>`hsla(${h},${T.sat}%,${l}%,${a})`;
+function glow(x,y,r,a,l,h){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,blue(a,l,h));gr.addColorStop(1,blue(0,l,h));g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function draw(){} // the animation loop below repaints every frame
+let T;
+const theme=()=>{const r=THEMES[CFG.skin]||THEMES.sphere;T={bg:r[1],tx:r[2],ac:r[3],font:r[6],style:r[8],hue:r[9],sat:r[10]}};
+function labelLines(n){
+  if(!nodes.length)return [n.name];
+  const on=cfg.labels||{name:true};
+  const lines=[on.name&&n.name,on.ip&&n.ip,on.mac&&n.mac,on.place&&n.place,on.status&&n.online!==undefined&&(n.online?'Online':'Offline')].filter(Boolean);
+  return [...new Set(lines)];
+}
+function frame(now){
+  if(cv.hidden)return;
+  requestAnimationFrame(frame);theme();
+  const dt=Math.min((now-(last||now))/1000,.05);last=now;t+=dt;
+  morph=Math.max(0,Math.min(1,morph+(closing?-dt:dt)/MORPH_SECONDS));
+  if(closing&&!morph){shut();return}
+  if(!pts.size&&!editing)yaw+=dt*.12*cfg.motion/100;
+  const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  g.setTransform(d,0,0,d,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);g.globalAlpha=smooth(0,.4,morph);g.fillStyle=T.bg;g.fillRect(0,0,w,h);g.globalAlpha=1;
+  let left=0,top=0,bottom=h;
+  const hr=$('hrows').getBoundingClientRect(),hud=hr.width&&hr.height?hr:null,clkParts=!$('clock').getBoundingClientRect().height?null:[$('clock'),$('date')].map(e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()}),clk=clkParts&&{right:Math.max(...clkParts.map(r=>r.right)),bottom:Math.max(...clkParts.map(r=>r.bottom))};
+  if(w/h>=1.1){
+    const side=$('lcside').getBoundingClientRect();
+    left=Math.max(side.width?side.right:0,hud&&hud.left<w/2?hud.right:0,clk&&clk.right<w*.6?clk.right:0);
+  }
+  else{if(clk)top=clk.bottom;if(hud)bottom=hud.top}
+  const aw=w-left,ah=Math.max(120,bottom-top),cx=left+aw/2,cy=top+ah/2,R=Math.min(aw,ah)*(hud||clk?.36:.4)*zoom;
+  const turn=(x,y,z)=>{
+    const x1=x*Math.cos(yaw)-z*Math.sin(yaw),z1=x*Math.sin(yaw)+z*Math.cos(yaw);
+    return [x1,y*Math.cos(pitch)-z1*Math.sin(pitch),y*Math.sin(pitch)+z1*Math.cos(pitch)];
+  };
+  g.globalCompositeOperation='lighter';g.globalAlpha=smooth(.55,1,morph);
+  if(T.style==='grid'){ // floor grid under the map
+    g.lineWidth=1;g.strokeStyle=blue(.18,60);
+    for(let i=-6;i<=6;i++)for(const [a,b] of [[[i/5,.8,-1.2],[i/5,.8,1.2]],[[-1.2,.8,i/5],[1.2,.8,i/5]]]){
+      g.beginPath();[a,b].forEach((q,k)=>{const [x,y,z]=turn(...q),f=1.4/(1.5-z*.4);g[k?'lineTo':'moveTo'](cx+x*R*f,cy+y*R*f)});g.stroke();
+    }
+  }
+  g.globalAlpha=1;
+  const list=nodes.length?nodes:[{id:0,name:'Set up the map in Settings',type:'router',parent:null,p:[0,0,0]}];
+  let mid=drag&&view.mid,reach=drag&&view.reach;
+  if(!mid){
+    mid=[0,1,2].map(j=>list.reduce((s,n)=>s+n.p[j],0)/list.length);
+    reach=Math.max(200,...list.map(n=>Math.hypot(...n.p.map((v,j)=>v-mid[j]))));
+  }
+  const sp=(cfg.space||140)/100,tall=Math.min(1.7,Math.max(1,ah/aw));
+  view={mid,reach,R,sp,tall};
+  const pr=new Map(list.map(n=>{
+    const [x,y,z]=turn(...n.p.map((v,j)=>(v-mid[j])/reach)),f=1.4/(1.5-z*.4);
+    return [n.id,{x:cx+x*R*f*sp,y:cy+y*R*f*sp*tall,z,depth:Math.max(0,Math.min(1,(z+1)/2)),f}];
+  }));
+  hits=pr;
+  const soft=!['square','flat','pill'].includes(T.style);
+  if(!soft)g.globalCompositeOperation='source-over';
+  const rv=reveal(list);
+  list.forEach(n=>{
+    let a=pr.get(n.id);const b=pr.get(n.parent);if(!b)return;
+    const shown=rv.link(n.id);if(!shown)return;
+    if(shown<1)a={...a,x:b.x+(a.x-b.x)*shown,y:b.y+(a.y-b.y)*shown};
+    g.setLineDash(n.wifi?[5,6]:T.style==='ring'?[14,3]:[]);
+    g.beginPath();g.moveTo(a.x,a.y);
+    if(T.style==='drop')g.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2+14+5*Math.sin(t*1.5+n.id),b.x,b.y);
+    else if(T.style==='pill')g.lineTo(a.x,b.y),g.lineTo(b.x,b.y);
+    else g.lineTo(b.x,b.y);
+    const al=.35+.45*(a.depth+b.depth)/2;
+    if(soft){g.lineWidth=6;g.strokeStyle=blue(.1,70);g.stroke()}
+    g.lineWidth=T.style==='pill'?4:1.4;g.strokeStyle=blue(al,T.style==='square'?65:70);g.stroke();
+  });
+  g.setLineDash([]);
+  const OFF={router:0,switch:-18,ap:-35,device:10,wifi:45};
+  [...list].sort((a,b)=>pr.get(a.id).z-pr.get(b.id).z).forEach(n=>{
+    g.globalAlpha=rv.node(n.id);const p=pr.get(n.id),{x,y}=p,r=(n.type==='router'?9:n.type==='switch'?7.5:n.type==='ap'?6.5:5)*p.f*cfg.size/100;
+    const h=T.hue+(OFF[n.wifi?'wifi':n.type]??10),al=(.5+.5*p.depth)*(n.online===false?.3:1),dot=(px,py,rr,l=65)=>{g.fillStyle=blue(al,l,h);g.beginPath();g.arc(px,py,rr,0,7);g.fill()};
+    const ring=(rr,from,len,w)=>{g.lineWidth=w;g.strokeStyle=blue(al,68,h);g.beginPath();g.arc(x,y,rr,from,from+len);g.stroke()};
+    switch(T.style){
+      case 'ring':ring(r*1.7,t+n.id,4.2,1.5);ring(r*2.3,-t*.6+n.id,2,1);dot(x,y,r*.7,80);break;
+      case 'dots':for(let i=0;i<28;i++){const an=i*2.4+t*.5,d=r*1.9*Math.sqrt(i/28);dot(x+Math.cos(an)*d,y+Math.sin(an)*d,1.2,88-i)}break;
+      case 'drop':glow(x,y,r*2.6,.35*al,70,h);dot(x,y,r*1.3*(1+.08*Math.sin(t*2+n.id)),55);dot(x-r*.4,y-r*.4,r*.35,95);break;
+      case 'square':g.fillStyle=blue(al,80,h);g.fillRect(x-r,y-r,r*2,r*2);g.strokeStyle=blue(al*.6,60,h);g.lineWidth=1;g.strokeRect(x-r*1.6,y-r*1.6,r*3.2,r*3.2);break;
+      case 'flat':dot(x,y,r,60);ring(r*1.8,0,7,1);break;
+      case 'eye':glow(x,y,r*3.4,.6*al,50,h);ring(r*1.5,0,7,2);dot(x,y,r*.85,50);dot(x,y,r*.3,85);break;
+      case 'pill':g.fillStyle=blue(al,n.wifi?75:60,h);g.beginPath();g.roundRect?g.roundRect(x-r*1.8,y-r,r*3.6,r*2,r):g.rect(x-r*1.8,y-r,r*3.6,r*2);g.fill();break;
+      default:glow(x,y,r*(3.2+.3*Math.sin(t*2+n.id)),al*.8,80,h);glow(x,y,r,1,96,h);
+    }
+  });
+  g.globalAlpha=1;g.globalCompositeOperation='source-over';g.textAlign='center';g.font='12px '+T.font;
+  list.forEach(n=>{const p=pr.get(n.id);g.globalAlpha=(.45+.55*p.depth)*(n.online===false?.5:1)*rv.node(n.id);g.fillStyle=T.tx;labelLines(n).forEach((line,i)=>g.fillText(line,p.x,p.y+22*p.f*cfg.size/100+i*14));g.globalAlpha=1});
+  if(morph<1)drawMorph(list,pr);
+}
+const pts=new Map();
+let tap=null,editing=false,drag=null,view={};
+const at=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
+function pick(x,y,skip){
+  let best=null,near=30;
+  hits.forEach((p,id)=>{const d=Math.hypot(p.x-x,p.y-y);if(id!==skip&&d<near){near=d;best=id}});
+  return nodes.find(n=>n.id===best);
+}
+const below=(n,top)=>{for(let k=0;n&&k<=nodes.length;k++){if(n===top)return true;n=nodes.find(x=>x.id===n.parent)}return false};
+cv.onpointerdown=e=>{
+  e.stopPropagation();   // the map decides what a touch means: drag, open a device, or talk
+  cv.setPointerCapture(e.pointerId);
+  tap=pts.size?null:[e.clientX,e.clientY];
+  pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(editing&&pts.size===1){const n=pick(...at(e));if(n)drag={n,start:[...n.p],from:[e.clientX,e.clientY],f:hits.get(n.id).f,moved:false,had:n.pos}}
+  else drag=null;
+};
+cv.onpointermove=e=>{
+  const old=pts.get(e.pointerId);if(!old)return;
+  const gap=()=>{const [a,b]=[...pts.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
+  const before=pts.size===2?gap():0;
+  pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(drag){
+    const dx=e.clientX-drag.from[0],dy=e.clientY-drag.from[1];
+    if(!drag.moved&&Math.hypot(dx,dy)<8)return;
+    drag.moved=true;
+    const k=view.reach/(view.R*view.sp*drag.f),a=dx*k,b=dy*k/view.tall,y=b*Math.cos(pitch),z1=-b*Math.sin(pitch);
+    const d=[a*Math.cos(yaw)+z1*Math.sin(yaw),y,-a*Math.sin(yaw)+z1*Math.cos(yaw)];
+    drag.n.pos=drag.start.map((v,j)=>v+d[j]);layout();
+  }else if(pts.size===1){yaw+=(e.clientX-old[0])*.01;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-old[1])*.01))}
+  else if(before)zoom=Math.max(.3,Math.min(5,zoom*gap()/before));
+};
+cv.onpointerup=e=>{
+  pts.delete(e.pointerId);
+  const d=drag;drag=null;
+  if(d&&d.moved){
+    const target=pick(...at(e),d.n.id); // dropped on another sphere: link to it
+    if(target){
+      d.n.pos=d.had;
+      if(d.n.type!=='router'&&!below(target,d.n)){d.n.parent=target.id;delete d.n.pos;note(d.n.name+' is now connected to '+target.name+'.')}
+      else note('Those two cannot be linked that way round.');
+    }
+    refresh();return;
+  }
+  if(!tap||Math.hypot(e.clientX-tap[0],e.clientY-tap[1])>8)return;
+  if(!nodes.length){const p=hits.get(0),[x,y]=at(e);if(p&&Math.hypot(p.x-x,p.y-y)<60){openSettings();setTab('net')}else talk();return}
+  const n=pick(...at(e));if(n)showInfo(n);else talk();   // a tap on empty space talks, as on the orb
+};
+cv.onpointercancel=e=>{tap=null;drag=null;pts.delete(e.pointerId)};
+cv.onwheel=e=>{e.preventDefault();zoom=Math.max(.3,Math.min(5,zoom*(e.deltaY<0?1.1:.9)));draw()};
+addEventListener('resize',draw);
+const ser=()=>JSON.stringify(nodes.map(({p,...n})=>n));
+const hist=[];let snap=ser();
+const refresh=()=>{const now=ser();if(now!==snap){hist.push(snap);if(hist.length>30)hist.shift();snap=now}layout();store();draw()};
+
+const clean=t=>t.trim().replace(/[.!?]+$/,'');
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const norm=t=>t.toLowerCase().replace(/^(the|my|a)\s+/,'').replace(/[^a-z0-9]/g,'');
+const add=n=>{n.id=Math.max(0,...nodes.map(x=>x.id))+1;nodes.push(n);refresh();return n};
+const hub=()=>nodes.find(n=>n.type==='switch')||nodes[0];
+
+/* ---------- automatic setup from sensor.devices ---------- */
+const DEFAULT_SOURCE='sensor.network_scanner_devices',GK='netmap.gone';
+const source=()=>cfg.source||DEFAULT_SOURCE;
+let gone=[];try{gone=JSON.parse(localStorage.getItem(GK))||[]}catch(e){}
+const saveGone=()=>{try{localStorage.setItem(GK,JSON.stringify(gone))}catch(e){}};
+const flat=k=>k.toLowerCase().replace(/[^a-z0-9]/g,'');
+const field=(o,re)=>{const k=Object.keys(o).find(k=>re.test(flat(k))&&o[k]!==''&&o[k]!=null);return k===undefined?undefined:o[k]};
+const SKIP=/^(friendlyname|icon|unitofmeasurement|deviceclass|stateclass|attribution)$/;
+const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+const isIp=v=>/^\d{1,3}(\.\d{1,3}){3}$/.test(v);
+function records(attrs){ // accepts lists, lists split by status, or one entry per device
+  const entries=Object.entries(attrs||{}).filter(([k])=>!SKIP.test(flat(k)));
+  const lists=entries.filter(([,v])=>Array.isArray(v));
+  if(lists.length)return lists.flatMap(([k,v])=>v.map(x=>{
+    const o=isObj(x)?{...x}:{name:String(x)};
+    if(/^(online|connected|home)$/i.test(k))o.online=true;
+    if(/^(offline|disconnected|away)$/i.test(k))o.online=false;
+    return o;
+  }));
+  const objs=entries.filter(([,v])=>isObj(v));
+  if(objs.length===1&&Object.values(objs[0][1]).every(isObj))return records(objs[0][1]);
+  if(objs.length)return objs.map(([k,v])=>({[isIp(k)?'ip':'name']:k,...v}));
+  return entries.map(([k,v])=>isIp(k)?{ip:k,name:String(v)}:isIp(v)?{name:k,ip:v}:{name:k,status:v});
+}
+function reading(o){
+  const name=field(o,/^(name|friendlyname|hostname|host|devicename|device)$/),ip=field(o,/^(ip|ipaddress|ipv4|address)$/),mac=field(o,/^(mac|macaddress)$/);
+  const st=field(o,/^(status|state|online|connected|isonline|available)$/);
+  const conn=Object.entries(o).filter(([k])=>/^(connection|connectiontype|interface|medium|link|iswireless|wireless|wifi|ssid|rssi|signal)$/.test(flat(k)));
+  const how=conn.map(([k,v])=>/ssid|rssi|signal/.test(flat(k))&&v?'wifi':v===true&&/wire|wifi/.test(flat(k))?'wifi':String(v)).join(' ').toLowerCase();
+  const known=name&&!/^(unknown( device)?|n\/a|none|\*|\?)$/i.test(String(name).trim());
+  const vendor=field(o,/^(vendor|manufacturer|brand)$/);
+  const made=vendor&&!/^(unknown.*|n\/a|none)$/i.test(String(vendor).trim())&&ip?String(vendor).split(/[ ,]/)[0]+' .'+String(ip).split('.').pop():'';
+  const label=String(known?name:made||ip||mac||'');
+  const kind=(label+' '+(field(o,/^(type|devicetype|category|kind|model)$/)||'')).toLowerCase();
+  let type='device';
+  if(/router|gateway|edgerouter|edge router/.test(kind)||/\.1$/.test(ip||''))type='router';
+  else if(/\bswitch\b/.test(kind)&&!/nintendo/.test(kind))type='switch';
+  else if(/access ?point|\bap\b|eero|deco|mesh|unifi ?ap/.test(kind))type='ap';
+  return {
+    name:label,ip:ip?String(ip):'',mac:mac?String(mac):'',type,
+    wifi:type==='device'&&/wi.?fi|wireless|wlan|802\.11/.test(how),
+    online:st===undefined?undefined:st===true||/^(on|online|home|up|connected|true|active|reachable|1)$/i.test(String(st)),
+    via:field(o,/^(parent|connectedto|via|uplink|accesspoint|ap)$/),
+    place:String(field(o,/^(location|area|room)$/)||''),
+    attrs:Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==='object'?JSON.stringify(v):String(v)]))
+  };
+}
+const keyOf=r=>(r.mac||r.ip||r.name).toLowerCase();
+function build(list){
+  const found=list.map(reading).filter(r=>r.name&&!gone.includes(keyOf(r)));
+  const fresh=[];
+  const create=n=>{n.id=Math.max(0,...nodes.map(x=>x.id))+1;nodes.push(n);return n};
+  const match=r=>nodes.find(n=>n.src===keyOf(r))||nodes.find(n=>(r.mac&&n.mac===r.mac)||(!n.src&&norm(n.name)===norm(r.name)));
+  let router=nodes.find(n=>n.type==='router');
+  const order={router:0,switch:1,ap:2,device:3};
+  for(const r of found.sort((a,b)=>order[a.type]-order[b.type])){
+    let n=match(r);
+    if(n){ // keep the user's own edits, refresh what Home Assistant knows
+      n.src=keyOf(r);n.attrs=r.attrs;n.online=r.online;
+      if(r.ip)n.ip=r.ip;
+      if(r.mac)n.mac=r.mac;
+      continue;
+    }
+    const type=r.type==='router'&&router?'device':r.type;
+    let name=r.name;for(let i=2;nodes.some(x=>norm(x.name)===norm(name));i++)name=r.name+' '+i;
+    n=create({name,type,parent:null,wifi:r.wifi,ip:r.ip,mac:r.mac,place:r.place,online:r.online,attrs:r.attrs,src:keyOf(r)});
+    if(type==='router')router=n;
+    fresh.push([n,r.via]);
+  }
+  if(!found.length)return 0;
+  if(!router){router=create({name:'Router',type:'router',parent:null});nodes.unshift(nodes.pop())}
+  let sw=nodes.find(n=>n.type==='switch');
+  if(!sw)sw=create({name:'Switch',type:'switch',parent:router.id});
+  const aps=nodes.filter(n=>n.type==='ap');
+  for(const [n,via] of fresh){
+    if(n===router)continue;
+    const named=via&&nodes.find(x=>x!==n&&(norm(x.name)===norm(String(via))||x.ip===via||x.mac===via));
+    if(named&&!below(named,n))n.parent=named.id;
+    else if(n.type==='switch')n.parent=n===sw?router.id:sw.id;
+    else if(n.wifi&&aps.length){ // same room as an access point if we can tell
+      n.parent=(aps.find(a=>a.place&&a.place===n.place)||aps[0]).id;
+    }else n.parent=sw.id;
+  }
+  if(sw.parent===null)sw.parent=router.id;
+  return found.length;
+}
+/* ---------- device details ---------- */
+const TK2='netmap.types';
+const TYPES={device:'Device',router:'Router',switch:'Switch',ap:'Access point'};
+let custom=[];try{custom=JSON.parse(localStorage.getItem(TK2))||[]}catch(e){}
+const typeName=t=>TYPES[t]||t;
+function typeOptions(current){
+  const all=['Server','Laptop','Desktop','Phone','ESP node','Dashboard',...custom,...nodes.map(n=>n.type).filter(t=>!TYPES[t]),...(current&&!TYPES[current]?[current]:[])];
+  return [...Object.entries(TYPES),...[...new Set(all)].map(t=>[t,t])].map(([v,l])=>new Option(l,v));
+}
+function addType(text){ // returns the value to store for what was typed
+  text=text.trim();
+  const found=typeOptions().find(o=>o.text.toLowerCase()===text.toLowerCase());
+  if(found)return found.value;
+  custom.push(text);try{localStorage.setItem(TK2,JSON.stringify(custom))}catch(e){}
+  return text;
+}
+const FIELDS=['name','ip','mac','place','notes'];
+function showInfo(n){
+  shown=n;
+  FIELDS.forEach(k=>$('i_'+k).value=n[k]||'');
+  $('i_type').replaceChildren(...typeOptions(n.type));$('i_type').value=n.type;$('i_newtype').value='';$('i_wifi').value=n.wifi?'1':'';
+  $('i_parent').replaceChildren(new Option('Nothing',''),...nodes.filter(x=>!below(x,n)).map(x=>new Option(x.name,x.id)));
+  $('i_parent').value=n.parent??'';
+  const extra=Object.entries(n.attrs||{});
+  if(n.online!==undefined)extra.unshift(['Status',n.online?'Online':'Offline']);
+  $('iattrs').replaceChildren(...extra.flatMap(([k,v])=>['dt','dd'].map((tag,i)=>Object.assign(document.createElement(tag),{textContent:i?v:k}))));
+  $('ititle').textContent=n.name;$('ierr').textContent='';
+  const up=nodes.find(x=>x.id===n.parent),down=nodes.filter(x=>x.parent===n.id).map(x=>x.name);
+  $('ilink').textContent=typeName(n.type)+(up?', '+(n.wifi?'Wi-Fi':'wired')+' to '+up.name:'')+(down.length?'. Connected to it: '+down.join(', '):'');
+  $('nminfo').hidden=false;
+}
+function closeInfo(){shown=null;$('nminfo').hidden=true}
+function rename(n,name){
+  name=name.trim();
+  if(!name)return 'A name is needed.';
+  if(nodes.some(x=>x!==n&&norm(x.name)===norm(name)))return 'Another item already has that name.';
+  n.name=name;return '';
+}
+const findNode=text=>[...nodes].sort((a,b)=>b.name.length-a.name.length).find(n=>norm(n.name)&&norm(text).includes(norm(n.name)));
+function command(t){
+  let m;
+  if(shown&&/^close\b/i.test(t)){closeInfo();return true}
+  if(m=t.match(/^(?:rename|change the name of)\s+(?:(.+?)\s+)?to\s+(.+)$/i)){
+    const n=!m[1]||/^(it|this)$/i.test(m[1])?shown:findNode(m[1]);
+    if(!n){say('I could not find that device.');return true}
+    const err=rename(n,cap(m[2]));
+    if(!err){refresh();showInfo(n)}
+    say(err||'Renamed to '+n.name+'.');return true;
+  }
+  const asked=/^(show|open|details|tell me about|find|what is|where is)\b/i.test(t);
+    const n=findNode(t);
+  if(!asked||!n)return false;
+  showInfo(n);
+  say(n.name+'. '+(n.online===undefined?'':n.online?'Online. ':'Offline. ')+$('ilink').textContent+(n.ip?'. IP address '+n.ip:'')+(n.place?'. Location '+n.place:''));
+  return true;
+}
+/* ---------- the orb turns into the map, and back, drawn the way each skin draws Orb's panels ---------- */
+let morph=1,closing=false;
+const MORPH_SECONDS=1.8,DOTS=520;
+const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)};
+const family=()=>['halsk','lcars'].includes(CFG.skin)?'fade':['particle','dust','term','thread'].includes(CFG.skin)?'dots':'comets';   // HAL and LCARS simply fade, as their panels do
+// when each device's comet leaves and lands, nearest the router first
+function flight(list){
+  const depth=n=>{let d=0;for(let k=0;k<list.length&&n;k++){n=list.find(x=>x.id===n.parent);if(n)d++}return d};
+  const order=list.map(n=>[n.id,depth(n)]).sort((a,b)=>a[1]-b[1]);
+  return new Map(order.map(([id],i)=>{const start=.03+(order.length>1?i/(order.length-1):0)*.22;return [id,{start,end:start+.44,i}]}));
+}
+function reveal(list){              // how much of each sphere and link to show
+  if(morph===1)return {node:()=>1,link:()=>1};
+  if(family()!=='comets'){const k=smooth(family()==='fade'?0:.62,1,morph);return {node:()=>k,link:()=>k?1:0}}
+  const f=flight(list);
+  return {node:id=>smooth(f.get(id).end-.05,f.get(id).end+.07,morph),link:id=>smooth(f.get(id).end,f.get(id).end+.25,morph)};
+}
+let launched=new Set();
+function drawComets(list,pr){
+  const f=flight(list),skin=CFG.skin,square=skin==='hud'||skin==='grid';
+  g.globalCompositeOperation='lighter';g.lineCap='round';
+  list.forEach(n=>{
+    const {start,end,i}=f.get(n.id),p=pr.get(n.id);
+    const head=smooth(start,end,morph),tail=smooth(start+.16,end+.12,morph);
+    const an=Math.atan2(p.y-orbC.y,p.x-orbC.x),sx=orbC.x+Math.cos(an)*orbC.R*.82,sy=orbC.y+Math.sin(an)*orbC.R*.82;
+    if(skin==='sphere'){          // a ripple where a comet breaks out of the orb, or sinks back into it
+      const out=morph>start+.01;
+      if(out!==launched.has(n.id)){out?launched.add(n.id):launched.delete(n.id);orbSparks.push({an,t:performance.now()})}
+    }
+    if(head<=0||tail>=1)return;
+    const bow=square?0:(i%2?.28:-.28),mx=(sx+p.x)/2-(p.y-sy)*bow,my=(sy+p.y)/2+(p.x-sx)*bow;
+    const at=u=>{
+      if(square){const a=Math.abs(p.x-sx),b=Math.abs(p.y-sy),d=u*(a+b);return d<a?[sx+Math.sign(p.x-sx)*d,sy]:[p.x,sy+Math.sign(p.y-sy)*(d-a)]}   // Jarvis and Grid turn in right angles
+      const v=1-u;return [v*v*sx+2*v*u*mx+u*u*p.x,v*v*sy+2*v*u*my+u*u*p.y];
+    };
+    const hue=skin==='liquid'?[190,205,165,50,175,215][i%6]:orbC.h,sat=Math.max(orbC.s,60);
+    const col=(a,l=78)=>`hsla(${hue},${sat}%,${l}%,${a})`,thick=skin==='liquid'?6:2.6,parts=18;
+    for(let k=0;k<parts;k++){
+      const a=at(head-(head-tail)*k/parts),b=at(head-(head-tail)*(k+1)/parts),fade=1-k/parts;
+      if(square){g.strokeStyle=col(.18*fade);g.lineWidth=7;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
+      g.strokeStyle=col(fade*.9);g.lineWidth=square?1.6:thick*(1-k/(parts+4));g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();
+    }
+    const h=at(head),left=1-smooth(end,end+.12,morph);
+    if(left>0){
+      if(square){g.fillStyle=col(left,90);g.fillRect(h[0]-3,h[1]-3,6,6)}
+      else{const r=skin==='liquid'?14:11,gr=g.createRadialGradient(h[0],h[1],0,h[0],h[1],r);gr.addColorStop(0,col(.95*left,92));gr.addColorStop(1,col(0));g.fillStyle=gr;g.beginPath();g.arc(h[0],h[1],r,0,7);g.fill()}
+    }
+  });
+  g.globalCompositeOperation='source-over';g.lineCap='butt';
+}
+// particle skins: each dot starts on a sphere where the orb is and lands on a device, or along one of its links
+function drawDots(list,pr){
+  g.globalCompositeOperation='lighter';
+  const links=list.filter(n=>pr.has(n.parent)),fade=1-smooth(.75,1,morph),spin=t*.6;
+  for(let i=0;i<DOTS;i++){
+    const y=1-2*(i+.5)/DOTS,r=Math.sqrt(1-y*y),a=i*2.39996+spin;
+    const sx=orbC.x+Math.cos(a)*r*orbC.R,sy=orbC.y+y*orbC.R;
+    const wave=(i*.618034)%1,k=smooth(.05+wave*.25,.62+wave*.3,morph);
+    let tx,ty;
+    if(i%3&&links.length){const n=links[i%links.length],A=pr.get(n.id),B=pr.get(n.parent),u=(i*.754877)%1;tx=A.x+(B.x-A.x)*u;ty=A.y+(B.y-A.y)*u}
+    else{const p=pr.get(list[i%list.length].id),d=9*p.f*((i*.569840)%1);tx=p.x+Math.cos(a)*d;ty=p.y+Math.sin(a)*d}
+    const bend=Math.sin(k*Math.PI)*.18*Math.sin(i);
+    g.fillStyle=blue(fade*(.45+.5*((i*.381966)%1)),78);
+    const x=sx+(tx-sx)*k-(ty-sy)*bend,yy=sy+(ty-sy)*k+(tx-sx)*bend;
+    if(CFG.skin==='particle'){g.beginPath();g.arc(x,yy,1.5,0,7);g.fill()}else g.fillRect(x-1.3,yy-1.3,2.6,2.6);
+  }
+  g.globalCompositeOperation='source-over';
+}
+function drawMorph(list,pr){if(family()==='comets')drawComets(list,pr);else if(family()==='dots')drawDots(list,pr)}
+
+/* ---------- page: show, hide, menu ---------- */
+let netPipe=null,shown=null,hintText="";
+const saveNet=()=>{try{localStorage.setItem(CK,JSON.stringify(cfg))}catch(e){}};
+const isOpen=()=>!cv.hidden&&!closing;
+const info=$('nminfo');
+function syncStates(){if(nodes.some(n=>n.src)&&states[source()]&&!drag){build(records(states[source()].attributes));snap=ser();layout();store()}}
+function open(){
+  const fromOrb=$('settings').hidden&&!curPage&&!calmMotion();
+  if(!$('settings').hidden)hideSettings(true);
+  if(curPage)closePage();
+  if(!isOpen()){
+    const reversing=!cv.hidden;if(!reversing){morph=fromOrb?0:1;launched.clear();if(!fromOrb)flight(nodes).forEach((v,id)=>launched.add(id))}closing=false;cv.style.pointerEvents='';if($("hint")){hintText=$("hint").textContent;$("hint").textContent="TAP EMPTY SPACE TO TALK";}cv.hidden=false;layout();syncStates();if(!reversing){last=0;requestAnimationFrame(frame)}}
+  return true;
+}
+function shut(){closing=false;morph=1;cv.hidden=true;cv.style.pointerEvents=''}
+function close(toOrb){          // toOrb: gather the map back into the orb; otherwise a page is about to cover it
+  if(isOpen()&&$("hint"))$("hint").textContent=hintText;
+  closeInfo();editing=false;drag=null;pts.clear();
+  if(cv.hidden)return;
+  if(toOrb&&!calmMotion()){closing=true;cv.style.pointerEvents='none'}else shut();
+}
+const reset=msg=>{closeInfo();if(msg)toast(msg);refresh()};
+const note=m=>toast(m);
+function menuItems(){
+  const list=[['Add device',addDevice],[editing?'Done editing':'Edit map',()=>{open();closeInfo();editing=!editing;if(editing)toast('Drag a sphere to move it. Drop it on another to link them.')}]];
+  if(hist.length)list.push(['Undo',()=>{nodes=JSON.parse(hist.pop());snap=ser();reset('Undone.')}]);
+  return list;
+}
+function addDevice(){
+  open();
+  let name='New device';for(let i=2;nodes.some(n=>n.name===name);i++)name='New device '+i;
+  const root=nodes.find(n=>n.type==='router');
+  showInfo(add(root?{name,type:'device',parent:hub().id}:{name,type:'router',parent:null}));
+}
+info.addEventListener('pointerdown',e=>e.stopPropagation());        // taps here must not start talking
+$('nmsave').onclick=()=>{
+  const err=rename(shown,$('i_name').value);
+  if(err){$('ierr').textContent=err;return}
+  FIELDS.slice(1).forEach(k=>{const v=$('i_'+k).value.trim();if(v||shown[k])shown[k]=v});
+  shown.type=$('i_newtype').value.trim()?addType($('i_newtype').value):$('i_type').value;if($('i_wifi').value||shown.wifi)shown.wifi=!!$('i_wifi').value;
+  const parent=$('i_parent').value?+$('i_parent').value:null;
+  if(parent!==shown.parent){shown.parent=parent;delete shown.pos}
+  refresh();closeInfo();
+};
+$('nmclose').onclick=()=>closeInfo();
+$('nmmic').onclick=()=>talk();
+$('nmdel').onclick=()=>{
+  const n=shown;
+  if(n.type==='router'&&nodes.length>1){$('ierr').textContent='Remove the other items first.';return}
+  if(!confirm('Delete '+n.name+'?'))return;
+  nodes.filter(x=>x.parent===n.id).forEach(x=>x.parent=n.parent);
+  if(n.src){gone.push(n.src);saveGone()}
+  nodes=nodes.filter(x=>x!==n);closeInfo();refresh();
+};
+
+/* ---------- the Network tab in settings ---------- */
+const LABELS=['name','ip','mac','place','status'];
+function fillSettings(){
+  $('nm_source').value=source();
+  LABELS.forEach(k=>$('nm_l_'+k).checked=cfg.labels[k]);
+  for(const k of ['space','size','motion'])$('nm_'+k).value=cfg[k];
+}
+function saveSettings(){
+  cfg.source=$('nm_source').value.trim().toLowerCase()||DEFAULT_SOURCE;
+  LABELS.forEach(k=>cfg.labels[k]=$('nm_l_'+k).checked);
+  for(const k of ['space','size','motion'])cfg[k]=+$('nm_'+k).value;
+  saveNet();syncStates();
+}
+async function autoSetup(){
+  saveSettings();open();gone=[];saveGone();
+  toast('Reading your devices…');
+  try{
+    const r=await call({type:'get_states'});
+    const st=r.result.find(x=>x.entity_id===source());
+    if(!st)throw Error(source()+' was not found');
+    const count=build(records(st.attributes));
+    refresh();
+    toast(count?'Placed '+count+' devices. Use Edit map in the menu to drag or link them.':'No devices were found in that sensor.');
+  }catch(e){toast('Automatic setup did not work. '+(e.message||''))}
+}
+$('nm_auto').onclick=()=>{if(!ws||ws.readyState!==1){toast('Not connected to Home Assistant yet.');return}autoSetup()};
+$('nm_relayout').onclick=()=>{nodes.forEach(n=>delete n.pos);reset('Layout reset.')};
+$('nm_clear').onclick=()=>{if(confirm('Delete the whole network map?')){nodes=[];gone=[];saveGone();reset('Map cleared.')}};
+
+/* ---------- speech: commands the map answers itself ---------- */
+function say(text){
+  netSpoken=text;
+}
+let netSpoken='';
+function heard(text){ // returns true when the map handled it
+  netSpoken='';
+  const t=clean(text);
+  if(!t||!command(t))return false;
+  toast(netSpoken||'Done.');
+  return true;
+}
+return {open,close,isOpen,menuItems,fillSettings,saveSettings,heard,spoken:()=>netSpoken,
+  sync:id=>{if(isOpen()&&id===source())syncStates()},
+  first:()=>!nodes.length};
+})();
+
 /* ---------- Tap to talk: this page talks to Home Assistant's Assist pipeline directly ---------- */
+let netRun = false, netPipe = null;
 let runId = 0, handler = null, mic = null, player = null, q = "", queue = [], talking = false, cancelled = false, limitTimer = 0;
 const SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 function stopMic() { clearTimeout(limitTimer); if (mic) { mic.proc.disconnect(); mic.ac.close(); mic.stream.getTracks().forEach(t => t.stop()); mic = null; } }
@@ -2177,8 +2739,8 @@ async function talk() {
     mic = { ac, stream, proc }; talking = true; cancelled = false; detached = false; q = ""; queue = []; setMode("listening");
     const pid = await resolvePipeline();
     if (!talking) return;                                                      // cancelled while the assistant was being looked up
-    runId = mid++;
-    ws.send(JSON.stringify({ id: runId, type: "assist_pipeline/run", start_stage: "stt", end_stage: "tts", input: { sample_rate: 16000 }, ...(pid ? { pipeline: pid } : {}) }));
+    runId = mid++; netRun = NET.isOpen(); netPipe = pid;
+    ws.send(JSON.stringify({ id: runId, type: "assist_pipeline/run", start_stage: "stt", end_stage: netRun ? "stt" : "tts", input: { sample_rate: 16000 }, ...(pid ? { pipeline: pid } : {}) }));
     limitTimer = setTimeout(finishSpeaking, 12000);
   } catch (e) { fail(e.name === "NotAllowedError" ? "I need microphone permission" : e.message); }
 }
@@ -2187,13 +2749,19 @@ function onPipeline(ev) {
   if (cancelled) return;
   if (detached) { if (ev.type === "intent-end") showCard(q, d.intent_output.response.speech.plain.speech); return; }   // gave up waiting: show the late answer quietly
   if (ev.type === "run-start") { handler = d.runner_data.stt_binary_handler_id; queue.forEach(sendAudio); queue = []; }
-  else if (ev.type === "stt-end") { q = d.stt_output.text; stopMic(); setMode("processing"); waitWatch(); }
+  else if (ev.type === "stt-end") { q = d.stt_output.text; stopMic(); setMode("processing"); waitWatch(); if (netRun) { netRun = false; netAnswer(q); } }
   else if (ev.type === "intent-end") showCard(q, d.intent_output.response.speech.plain.speech, d.intent_output.response);
   else if (ev.type === "tts-end") {
     setMode("responding"); player.onended = () => endTalk("idle");
     player.src = new URL(d.tts_output.url, WS_URL.replace(/^ws/, "http")).href; player.play().catch(() => endTalk("idle"));
   } else if (ev.type === "run-end") { if (mode !== "responding") setTimeout(() => endTalk("idle"), 1500); }
   else if (ev.type === "error") fail(d.message);
+}
+
+function netAnswer(text) {                  // on the map page: "show the server" and "rename it to NAS" are answered here
+  const run = (start_stage, words) => { runId = mid++; ws.send(JSON.stringify({ id: runId, type: "assist_pipeline/run", start_stage, end_stage: "tts", input: { text: words }, ...(netPipe ? { pipeline: netPipe } : {}) })); };
+  if (NET.heard(text)) { const reply = NET.spoken() || "Done."; showCard(text, reply); run("tts", reply); }
+  else run("intent", text);
 }
 
 function askToken(msg) {                                           // first screen: paste the access token; msg says why it is shown again
@@ -2484,8 +3052,9 @@ function toast(m) { $("toast").textContent = m; $("toast").classList.add("on"); 
 function reportPage(msg) { if (CFG.pageStatusEntity) SVC("input_text", "set_value", { entity_id: CFG.pageStatusEntity, value: msg.slice(0, 100) }); }
 function pageCommand(v) {          // helper value looks like "lights 1700000000" or "pool room 1700000000"
   const raw = String(v).replace(/\s+\d+\s*$/, "").trim(), k = slug(raw);
-  if (k === "home") { closePage(); reportPage("closed the page"); return; }
+  if (k === "home") { NET.close(true); closePage(); reportPage("closed the page"); return; }
   const d = CFG.pageDefs.find(x => x.key === k || slug(x.title) === k);
+  if (!d && ["network", slug("network map")].includes(k)) { if (talking) cancelTalk(); NET.open(); reportPage("opened the network page"); return; }
   if (!d) reportPage('there is no page called "' + raw + '"');
   else reportPage(openPage(d.key) ? "opened the " + d.title + " page" : "the orb is busy right now");
 }
@@ -2674,14 +3243,16 @@ function openPage(k) {
   if (!pageTitle(k) || !$("settings").hidden) return false;
   if (talking) cancelTalk();
   if (pageCloseAnim) { pageCloseAnim.cancel(); pageCloseAnim = null; }
-  closeMenu(); hideCard(); curPage = k; pageList = pageIds(k); if (isCal(k)) calData = null; $("ptitle").textContent = pageTitle(k); renderPage(); $("page").hidden = false; pageReveal(k); keepPage(); return true;
+  closeMenu(); hideCard(); NET.close(); curPage = k; pageList = pageIds(k); if (isCal(k)) calData = null; $("ptitle").textContent = pageTitle(k); renderPage(); $("page").hidden = false; pageReveal(k); keepPage(); return true;
 }
 function openMenu() {                 // lists every page, plus the orb itself, for opening by hand
   const list = $("menulist"); list.textContent = "";
-  [{ key: "", title: "Orb" }, ...CFG.pageDefs].forEach(d => {
-    const b = document.createElement("button"); b.textContent = d.title; if ((d.key || null) === curPage) b.className = "cur";
-    b.onclick = () => { closeMenu(); if (d.key) { hideSettings(true); openPage(d.key); } else if (!$("settings").hidden) hideSettings(); else closePage(); }; list.appendChild(b);   // Orb from settings: settings withdraw into the orb
+  [{ key: "", title: "Orb" }, ...CFG.pageDefs, { key: "nm:", title: "Network" }].forEach(d => {
+    if (d.key === "nm:") { const bar = document.createElement("div"); bar.className = "msep"; list.appendChild(bar); }
+    const b = document.createElement("button"); b.textContent = d.title; if (NET.isOpen() ? d.key === "nm:" : (d.key || null) === curPage) b.className = "cur";
+    b.onclick = () => { closeMenu(); if (d.key === "nm:") { NET.open(); return; } NET.close(!d.key && $("settings").hidden); if (d.key) { hideSettings(true); openPage(d.key); } else if (!$("settings").hidden) hideSettings(); else closePage(); }; list.appendChild(b);   // Orb from settings: settings withdraw into the orb
   });
+  if (NET.isOpen()) NET.menuItems().forEach(([t, fn]) => { const b = document.createElement("button"); b.textContent = t; b.onclick = () => { closeMenu(); fn(); }; list.appendChild(b); });
   const sep = document.createElement("div"); sep.className = "msep"; list.appendChild(sep);
   [["Settings", openSettings], ["Close", closeAll]].forEach(([t, fn]) => { const b = document.createElement("button"); b.textContent = t; b.onclick = () => { closeMenu(); fn(); }; list.appendChild(b); });
   $("menu").hidden = false;
@@ -2699,7 +3270,7 @@ function closeApp() {          // Close: go back to wherever this page was opene
     o.textContent = "CLOSED \u00b7 TAP TO REOPEN"; o.addEventListener("pointerdown", e => e.stopPropagation()); o.onclick = () => location.reload(); document.body.appendChild(o);
   }, 300);
 }
-function closeAll() { if (!$("settings").hidden) hideSettings(); else if (curPage) closePage(); else closeApp(); }   // Close: closes settings or the open page, or the app when neither is open
+function closeAll() { if (!$("settings").hidden) hideSettings(); else if (!$("nminfo").hidden) $("nmclose").click(); else if (NET.isOpen()) NET.close(true); else if (curPage) closePage(); else closeApp(); }   // Close: closes settings or the open page, or the app when neither is open
 ["menubtn", "menu"].forEach(id => $(id).addEventListener("pointerdown", e => e.stopPropagation()));      // taps here must not start talking
 $("menubtn").onclick = openMenu;
 $("menu").onclick = e => { if (e.target === $("menu")) closeMenu(); };
@@ -2848,6 +3419,7 @@ function fillSat() {         // the picker lists the voice satellites Home Assis
 }
 function openSettings() {
   if (talking) cancelTalk();
+  $("nminfo").hidden = true; NET.fillSettings();
   $("s_perf").value = CFG.perf || "auto"; $("s_perf").options[0].textContent = "Auto (now " + perfLevel().charAt(0).toUpperCase() + perfLevel().slice(1) + ")";
   $("s_card").checked = CFG.showCard; $("s_showtele").checked = CFG.showTele !== false; $("s_showlab").checked = CFG.showLabels !== false; $("s_skin").value = ["hud", "particle", "dust", "liquid", "term", "thread", "halsk", "lcars", "grid"].includes(CFG.skin) ? CFG.skin : "sphere"; $("s_sphere").value = Math.round((CFG.sphere || 1) * 100); $("s_clock").value = Math.round((CFG.clock || 1) * 100); $("s_motion").value = Math.round((CFG.motion ?? 1) * 100);
   loadPipelines(); fillSat(); $("s_labels").value = labelsToText(CFG.labels); $("s_tele").value = labelsToText(CFG.tele || []);
@@ -2857,6 +3429,7 @@ $("s_save").onclick = () => {
   const o = { perf: $("s_perf").value, showCard: $("s_card").checked, showTele: $("s_showtele").checked, showLabels: $("s_showlab").checked, skin: $("s_skin").value, sphere: $("s_sphere").value / 100, motion: $("s_motion").value / 100, clock: $("s_clock").value / 100,
               pipelineId: $("s_pipe").value.trim() || null, satellite: $("s_sat").value.trim() || null, labels: textToLabels($("s_labels").value), tele: textToTele($("s_tele").value), pages: collectPages(), pageNames: editNames, pageOpts: editOpts, pageDefs: editDefs.map(d => ({ key: d.key, title: d.title.trim() || d.key })), pageSeconds: Number($("s_pgsec").value) || 60, nameFormat: "", pageEntity: $("s_pgent").value.trim() || "input_text.orb_page", pageStatusEntity: $("s_pgstat").value.trim() };
   try { localStorage.setItem("orb_cfg", JSON.stringify(o)); } catch (e) {}
+  NET.saveSettings();
   Object.assign(CFG, o); applyCfg(); if (curPage && !pageTitle(curPage)) closePage(); hideSettings();
   if (editSkipped) toast(editSkipped + (editSkipped === 1 ? " entry wasn't" : " entries weren't") + " recognised and " + (editSkipped === 1 ? "was" : "were") + " skipped");
 };
@@ -2889,13 +3462,14 @@ function hideSettings(now) {         // the drawing withdraws into the orb as se
   const a = setCloseAnim = st.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: "ease-in", fill: "forwards" });
   a.onfinish = () => { if (setCloseAnim === a) { setCloseAnim = null; st.hidden = true; a.cancel(); } };
 }
-$("s_reset").onclick = () => { try { localStorage.removeItem("orb_cfg"); } catch (e) {} location.reload(); };
+const NET_KEYS = ["netmap.v1", "netmap.cfg", "netmap.types", "netmap.gone"];
+$("s_reset").onclick = () => { if (!confirm("Reset all settings and clear the network map?")) return; try { ["orb_cfg", ...NET_KEYS].forEach(k => localStorage.removeItem(k)); } catch (e) {} location.reload(); };
 $("s_export").onclick = () => {          // download this device's saved settings as a file (the token is not included)
   let saved = {}; try { saved = JSON.parse(localStorage.getItem("orb_cfg") || "{}"); } catch (e) {}
-  const blob = new Blob([JSON.stringify({ app: "orb", version: "1.88", exported: new Date().toISOString(), settings: saved }, null, 2)], { type: "application/json" });
+  const blob = new Blob([JSON.stringify({ app: "orb", version: "1.92", exported: new Date().toISOString(), settings: saved, network: Object.fromEntries(NET_KEYS.map(k => [k, localStorage.getItem(k)]).filter(x => x[1])) }, null, 2)], { type: "application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "orb-settings-" + new Date().toISOString().slice(0, 10) + ".json";
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  toast(Object.keys(saved).length ? "Settings exported" : "Nothing saved yet: tap Save first, then export");
+  toast(Object.keys(saved).length || localStorage.getItem("netmap.v1") ? "Settings exported" : "Nothing saved yet: tap Save first, then export");
 };
 $("s_import").onclick = () => $("s_file").click();
 $("s_file").onchange = async () => {     // load settings from an exported file, then restart with them
@@ -2904,7 +3478,9 @@ $("s_file").onchange = async () => {     // load settings from an exported file,
     const d = JSON.parse(await f.text()), set = d && d.app === "orb" && d.settings ? d.settings : d;
     if (!set || typeof set !== "object" || Array.isArray(set) || d.app && d.app !== "orb") throw new Error();
     if (!confirm("Replace this device's Orb settings with the ones in " + f.name + "?")) return;
-    localStorage.setItem("orb_cfg", JSON.stringify(set)); location.reload();
+    localStorage.setItem("orb_cfg", JSON.stringify(set));
+    if (d.network) NET_KEYS.forEach(k => { if (typeof d.network[k] === "string") { JSON.parse(d.network[k]); localStorage.setItem(k, d.network[k]); } });
+    location.reload();
   } catch (e) { toast("That file isn't an Orb settings export"); }
 };
 $("s_forget").onclick = () => { try { localStorage.removeItem("orb_tok"); } catch (e) {} location.reload(); };
