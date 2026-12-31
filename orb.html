@@ -781,10 +781,10 @@
   </fieldset>
   </div>
   <div class="sbar"><button id="s_save">Save</button><button id="s_close">Close</button><span class="sp"></span>
-  <small class="ver">Orb version 1.98</small></div>
+  <small class="ver">Orb version 1.99</small></div>
 </div></div>
 <div id="toast"></div>
-<div id="hint">TAP THE ORB TO TALK</div>
+<div id="hint">TAP TO TALK</div>
 
 <script>
 /* ---------- Settings ---------- */
@@ -2603,7 +2603,7 @@ function drawDots(list,pr){
 function drawMorph(list,pr){if(family()==='comets')drawComets(list,pr);else if(family()==='dots')drawDots(list,pr)}
 
 /* ---------- page: show, hide, menu ---------- */
-let netPipe=null,shown=null,hintText="";
+let netPipe=null,shown=null;
 const saveNet=()=>{try{localStorage.setItem(CK,JSON.stringify(cfg))}catch(e){}};
 const isOpen=()=>!cv.hidden&&!closing;
 const info=$('nminfo');
@@ -2630,12 +2630,11 @@ function open(){
   if(!$('settings').hidden)hideSettings(true);
   if(curPage)closePage();
   if(!isOpen()){
-    const reversing=!cv.hidden;if(!reversing){morph=fromOrb?0:1;launched.clear();if(!fromOrb)flight(nodes).forEach((v,id)=>launched.add(id))}closing=false;cv.style.pointerEvents='';if($("hint")){hintText=$("hint").textContent;$("hint").textContent="TAP EMPTY SPACE TO TALK";}cv.hidden=false;layout();syncStates();tell(MORPH_SECONDS*1000+300);if(!reversing){last=0;requestAnimationFrame(frame)}}
+    const reversing=!cv.hidden;if(!reversing){morph=fromOrb?0:1;launched.clear();if(!fromOrb)flight(nodes).forEach((v,id)=>launched.add(id))}closing=false;cv.style.pointerEvents='';cv.hidden=false;layout();syncStates();tell(MORPH_SECONDS*1000+300);if(!reversing){last=0;requestAnimationFrame(frame)}}
   return true;
 }
 function shut(){closing=false;morph=1;cv.hidden=true;cv.style.pointerEvents=''}
 function close(toOrb){          // toOrb: gather the map back into the orb; otherwise a page is about to cover it
-  if(isOpen()&&$("hint"))$("hint").textContent=hintText;
   closeInfo();editing=false;drag=null;pts.clear();
   if(cv.hidden)return;
   if(toOrb&&!calmMotion()){closing=true;cv.style.pointerEvents='none'}else shut();
@@ -3517,7 +3516,7 @@ const NET_KEYS = ["netmap.v1", "netmap.cfg", "netmap.types", "netmap.gone"];
 $("s_reset").onclick = () => { if (!confirm("Reset all settings and clear the network map?")) return; try { ["orb_cfg", ...NET_KEYS].forEach(k => localStorage.removeItem(k)); } catch (e) {} location.reload(); };
 $("s_export").onclick = () => {          // download this device's saved settings as a file (the token is not included)
   let saved = {}; try { saved = JSON.parse(localStorage.getItem("orb_cfg") || "{}"); } catch (e) {}
-  const blob = new Blob([JSON.stringify({ app: "orb", version: "1.98", exported: new Date().toISOString(), settings: saved, network: Object.fromEntries(NET_KEYS.map(k => [k, localStorage.getItem(k)]).filter(x => x[1])) }, null, 2)], { type: "application/json" });
+  const blob = new Blob([JSON.stringify({ app: "orb", version: "1.99", exported: new Date().toISOString(), settings: saved, network: Object.fromEntries(NET_KEYS.map(k => [k, localStorage.getItem(k)]).filter(x => x[1])) }, null, 2)], { type: "application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "orb-settings-" + new Date().toISOString().slice(0, 10) + ".json";
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   toast(Object.keys(saved).length || localStorage.getItem("netmap.v1") ? "Settings exported" : "Nothing saved yet: tap Save first, then export");
