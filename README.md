@@ -84,7 +84,7 @@ Choose **Network** in the menu. You can build the map by hand with **Add device*
 
 Tap a device to see or edit its details, drag to orbit the map, and tap empty space to talk.
 
-While Orb is running, a device that newly appears in the sensor is added to the map, marked **New** until you tap it, and announced by your assistant. You can turn the announcement off under Settings, Network. A device that drops out of the sensor's list is greyed out, the same as one the sensor reports as offline.
+While Orb is running, a device that newly appears in the sensor is added to the map, marked **New** until you tap it, and announced by your assistant when the Network page is showing, or the next time you open it. You can turn the announcement off under Settings, Network. A device that drops out of the sensor's list is greyed out, the same as one the sensor reports as offline.
 
  While the map is open you can say "show the printer" or "rename the printer to Office printer". Anything else goes to your assistant as usual.
 
