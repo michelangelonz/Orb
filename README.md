@@ -86,7 +86,7 @@ Tap a device to see or edit its details, drag to orbit the map, and tap empty sp
 
 While Orb is running, a device that newly appears in the sensor is added to the map, marked **New** until you tap it, and announced by your assistant when the Network page is showing, or the next time you open it. You can turn the announcement off under Settings, Network. A device that drops out of the sensor's list is greyed out, the same as one the sensor reports as offline.
 
- While the map is open you can say "show the printer" or "rename the printer to Office printer". Anything else goes to your assistant as usual.
+ While the map is open you can say "show the printer" to hear about it and see it on the message card, then tap the device for more. You can also say "rename the printer to Office printer". Anything else goes to your assistant as usual.
 
 The map is saved on each device. **Export settings** includes it, with device names, IP addresses and MAC addresses, so keep exported files private.
 
