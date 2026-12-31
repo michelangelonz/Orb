@@ -778,7 +778,7 @@
   </fieldset>
   </div>
   <div class="sbar"><button id="s_save">Save</button><button id="s_close">Close</button><span class="sp"></span>
-  <small class="ver">Orb version 1.92</small></div>
+  <small class="ver">Orb version 1.94</small></div>
 </div></div>
 <div id="toast"></div>
 <div id="hint">TAP THE ORB TO TALK</div>
@@ -2284,26 +2284,28 @@ function frame(now){
     if(T.style==='drop')g.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2+14+5*Math.sin(t*1.5+n.id),b.x,b.y);
     else if(T.style==='pill')g.lineTo(a.x,b.y),g.lineTo(b.x,b.y);
     else g.lineTo(b.x,b.y);
-    const al=.35+.45*(a.depth+b.depth)/2;
-    if(soft){g.lineWidth=6;g.strokeStyle=blue(.1,70);g.stroke()}
-    g.lineWidth=T.style==='pill'?4:1.4;g.strokeStyle=blue(al,T.style==='square'?65:70);g.stroke();
+    const dead=n.online===false,al=(.35+.45*(a.depth+b.depth)/2)*(dead?.5:1);
+    if(soft&&!dead){g.lineWidth=6;g.strokeStyle=blue(.1,70);g.stroke()}
+    g.lineWidth=T.style==='pill'?4:1.4;const sat=T.sat;if(dead)T.sat=sat*.2;g.strokeStyle=blue(al,T.style==='square'?65:70);g.stroke();T.sat=sat;
   });
   g.setLineDash([]);
   const OFF={router:0,switch:-18,ap:-35,device:10,wifi:45};
   [...list].sort((a,b)=>pr.get(a.id).z-pr.get(b.id).z).forEach(n=>{
-    g.globalAlpha=rv.node(n.id);const p=pr.get(n.id),{x,y}=p,r=(n.type==='router'?9:n.type==='switch'?7.5:n.type==='ap'?6.5:5)*p.f*cfg.size/100;
-    const h=T.hue+(OFF[n.wifi?'wifi':n.type]??10),al=(.5+.5*p.depth)*(n.online===false?.3:1),dot=(px,py,rr,l=65)=>{g.fillStyle=blue(al,l,h);g.beginPath();g.arc(px,py,rr,0,7);g.fill()};
+    const off=n.online===false,sat=T.sat,tt=off?0:t;          // offline: the skin's own shape, greyed, dimmed and still
+    g.globalAlpha=rv.node(n.id)*(off?.55:1);if(off)T.sat=sat*.2;const p=pr.get(n.id),{x,y}=p,r=(n.type==='router'?9:n.type==='switch'?7.5:n.type==='ap'?6.5:5)*p.f*cfg.size/100;
+    const h=T.hue+(OFF[n.wifi?'wifi':n.type]??10),al=.5+.5*p.depth,dot=(px,py,rr,l=65)=>{g.fillStyle=blue(al,l,h);g.beginPath();g.arc(px,py,rr,0,7);g.fill()};
     const ring=(rr,from,len,w)=>{g.lineWidth=w;g.strokeStyle=blue(al,68,h);g.beginPath();g.arc(x,y,rr,from,from+len);g.stroke()};
     switch(T.style){
-      case 'ring':ring(r*1.7,t+n.id,4.2,1.5);ring(r*2.3,-t*.6+n.id,2,1);dot(x,y,r*.7,80);break;
-      case 'dots':for(let i=0;i<28;i++){const an=i*2.4+t*.5,d=r*1.9*Math.sqrt(i/28);dot(x+Math.cos(an)*d,y+Math.sin(an)*d,1.2,88-i)}break;
-      case 'drop':glow(x,y,r*2.6,.35*al,70,h);dot(x,y,r*1.3*(1+.08*Math.sin(t*2+n.id)),55);dot(x-r*.4,y-r*.4,r*.35,95);break;
+      case 'ring':ring(r*1.7,tt+n.id,4.2,1.5);ring(r*2.3,-tt*.6+n.id,2,1);dot(x,y,r*.7,80);break;
+      case 'dots':for(let i=0;i<28;i++){const an=i*2.4+tt*.5,d=r*1.9*Math.sqrt(i/28);dot(x+Math.cos(an)*d,y+Math.sin(an)*d,1.2,88-i)}break;
+      case 'drop':glow(x,y,r*2.6,.35*al,70,h);dot(x,y,r*1.3*(1+.08*Math.sin(tt*2+n.id)),55);dot(x-r*.4,y-r*.4,r*.35,95);break;
       case 'square':g.fillStyle=blue(al,80,h);g.fillRect(x-r,y-r,r*2,r*2);g.strokeStyle=blue(al*.6,60,h);g.lineWidth=1;g.strokeRect(x-r*1.6,y-r*1.6,r*3.2,r*3.2);break;
       case 'flat':dot(x,y,r,60);ring(r*1.8,0,7,1);break;
       case 'eye':glow(x,y,r*3.4,.6*al,50,h);ring(r*1.5,0,7,2);dot(x,y,r*.85,50);dot(x,y,r*.3,85);break;
       case 'pill':g.fillStyle=blue(al,n.wifi?75:60,h);g.beginPath();g.roundRect?g.roundRect(x-r*1.8,y-r,r*3.6,r*2,r):g.rect(x-r*1.8,y-r,r*3.6,r*2);g.fill();break;
-      default:glow(x,y,r*(3.2+.3*Math.sin(t*2+n.id)),al*.8,80,h);glow(x,y,r,1,96,h);
+      default:glow(x,y,r*(3.2+.3*Math.sin(tt*2+n.id)),al*.8,80,h);glow(x,y,r,1,96,h);
     }
+    T.sat=sat;
   });
   g.globalAlpha=1;g.globalCompositeOperation='source-over';g.textAlign='center';g.font='12px '+T.font;
   list.forEach(n=>{const p=pr.get(n.id);g.globalAlpha=(.45+.55*p.depth)*(n.online===false?.5:1)*rv.node(n.id);g.fillStyle=T.tx;labelLines(n).forEach((line,i)=>g.fillText(line,p.x,p.y+22*p.f*cfg.size/100+i*14));g.globalAlpha=1});
@@ -3466,7 +3468,7 @@ const NET_KEYS = ["netmap.v1", "netmap.cfg", "netmap.types", "netmap.gone"];
 $("s_reset").onclick = () => { if (!confirm("Reset all settings and clear the network map?")) return; try { ["orb_cfg", ...NET_KEYS].forEach(k => localStorage.removeItem(k)); } catch (e) {} location.reload(); };
 $("s_export").onclick = () => {          // download this device's saved settings as a file (the token is not included)
   let saved = {}; try { saved = JSON.parse(localStorage.getItem("orb_cfg") || "{}"); } catch (e) {}
-  const blob = new Blob([JSON.stringify({ app: "orb", version: "1.92", exported: new Date().toISOString(), settings: saved, network: Object.fromEntries(NET_KEYS.map(k => [k, localStorage.getItem(k)]).filter(x => x[1])) }, null, 2)], { type: "application/json" });
+  const blob = new Blob([JSON.stringify({ app: "orb", version: "1.94", exported: new Date().toISOString(), settings: saved, network: Object.fromEntries(NET_KEYS.map(k => [k, localStorage.getItem(k)]).filter(x => x[1])) }, null, 2)], { type: "application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "orb-settings-" + new Date().toISOString().slice(0, 10) + ".json";
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   toast(Object.keys(saved).length || localStorage.getItem("netmap.v1") ? "Settings exported" : "Nothing saved yet: tap Save first, then export");
