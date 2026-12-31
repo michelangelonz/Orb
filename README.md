@@ -8,7 +8,7 @@ Orb is one HTML file that you copy to Home Assistant and open on a wall tablet, 
 
 ## What it does
 
-- **Talks to Assist.** It uses the microphone and speaker of the device it is open on, and shows your question and the reply on a card. It can also follow the state of a voice satellite in the room.
+- **Talks to Assist.** It uses the microphone and speaker of the device it is open on, and shows your question and the reply on a card. The card stays away while a page, the settings or a device's details are open. It can also follow the state of a voice satellite in the room.
 - **Shows live readings.** Labels sit around the orb and a telemetry panel lists values as they change. Both accept Home Assistant style templates.
 - **Controls your home.** Pages hold tiles for lights, switches, climate, media players, locks, covers, cameras, scripts, scenes, graphs, web links and a month calendar.
 - **Maps your network.** The orb turns into a 3D map of your router, switches, access points and devices that you can orbit, edit and ask about.
@@ -82,7 +82,11 @@ The [user guide](orb_guide.pdf) lists every option, tile type, template function
 
 Choose **Network** in the menu. You can build the map by hand with **Add device** and **Edit map**, or let Orb build it from a Home Assistant sensor that lists your devices in its attributes, such as one from a network scanner. Enter the sensor's entity ID under Settings, Network (the default is `sensor.network_scanner_devices`) and choose **Auto setup**. Orb doesn't scan the network itself.
 
-Tap a device to see or edit its details, drag to orbit the map, and tap empty space to talk. While the map is open you can say "show the printer" or "rename the printer to Office printer". Anything else goes to your assistant as usual.
+Tap a device to see or edit its details, drag to orbit the map, and tap empty space to talk.
+
+While Orb is running, a device that newly appears in the sensor is added to the map, marked **New** until you tap it, and announced by your assistant. You can turn the announcement off under Settings, Network. A device that drops out of the sensor's list is greyed out, the same as one the sensor reports as offline.
+
+ While the map is open you can say "show the printer" or "rename the printer to Office printer". Anything else goes to your assistant as usual.
 
 The map is saved on each device. **Export settings** includes it, with device names, IP addresses and MAC addresses, so keep exported files private.
 
